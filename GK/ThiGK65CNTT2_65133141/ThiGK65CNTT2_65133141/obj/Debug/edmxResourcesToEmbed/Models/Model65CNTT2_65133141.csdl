@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ThiGK65CNTT2_65133141Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="CongNhan">
+    <Key>
+      <PropertyRef Name="MaCN" />
+    </Key>
+    <Property Name="MaCN" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="HoCN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TenCN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="AnhDaiDien" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+    <Property Name="GioiTinh" Type="Boolean" />
+    <Property Name="SoDT" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="DiaChi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MaTo" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="ToQuanLy" Relationship="Self.FK__CongNhan__MaTo__3A81B327" FromRole="CongNhan" ToRole="ToQuanLy" />
+  </EntityType>
+  <EntityType Name="ToQuanLy">
+    <Key>
+      <PropertyRef Name="MaTo" />
+    </Key>
+    <Property Name="MaTo" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TenTo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="CongNhans" Relationship="Self.FK__CongNhan__MaTo__3A81B327" FromRole="ToQuanLy" ToRole="CongNhan" />
+  </EntityType>
+  <Association Name="FK__CongNhan__MaTo__3A81B327">
+    <End Role="ToQuanLy" Type="Self.ToQuanLy" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CongNhan" Type="Self.CongNhan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ToQuanLy">
+        <PropertyRef Name="MaTo" />
+      </Principal>
+      <Dependent Role="CongNhan">
+        <PropertyRef Name="MaTo" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="ThiGK65CNTT2_65133141Entities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="CongNhans" EntityType="Self.CongNhan" />
+    <EntitySet Name="ToQuanLies" EntityType="Self.ToQuanLy" />
+    <AssociationSet Name="FK__CongNhan__MaTo__3A81B327" Association="Self.FK__CongNhan__MaTo__3A81B327">
+      <End Role="ToQuanLy" EntitySet="ToQuanLies" />
+      <End Role="CongNhan" EntitySet="CongNhans" />
+    </AssociationSet>
+    <FunctionImport Name="CongNhan_TimKiem" ReturnType="Collection(ThiGK65CNTT2_65133141Model.CongNhan_TimKiem_Result)">
+      <Parameter Name="MaCN" Mode="In" Type="String" />
+      <Parameter Name="HoTen" Mode="In" Type="String" />
+      <Parameter Name="GioiTinh" Mode="In" Type="Boolean" />
+      <Parameter Name="DiaChi" Mode="In" Type="String" />
+      <Parameter Name="MaTo" Mode="In" Type="String" />
+    </FunctionImport>
+  </EntityContainer>
+  <ComplexType Name="CongNhan_TimKiem_Result">
+    <Property Type="String" Name="MaCN" Nullable="false" MaxLength="10" />
+    <Property Type="String" Name="HoCN" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="TenCN" Nullable="false" MaxLength="50" />
+    <Property Type="DateTime" Name="NgaySinh" Nullable="true" />
+    <Property Type="String" Name="GioiTinh" Nullable="false" MaxLength="3" />
+    <Property Type="String" Name="SoDT" Nullable="true" MaxLength="15" />
+    <Property Type="String" Name="DiaChi" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="AnhDaiDien" Nullable="true" MaxLength="255" />
+    <Property Type="String" Name="MaTo" Nullable="false" MaxLength="10" />
+    <Property Type="String" Name="TenTo" Nullable="false" MaxLength="100" />
+  </ComplexType>
+</Schema>

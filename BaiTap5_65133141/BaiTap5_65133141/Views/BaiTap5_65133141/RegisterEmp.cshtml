@@ -1,0 +1,139 @@
+﻿@model BaiTap5_65133141.Models.EmpModel
+
+@{
+    ViewBag.Title = "RegisterEmp";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<style>
+    form-horizontal {
+        margin-top: 100px;
+    }
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+        .form-group label {
+            width: 180px;
+            font-weight: bold;
+            text-align: right;
+            margin-right: 10px;
+        }
+
+    .form-control {
+        margin-left: 40px;
+    }
+
+    .btn-default {
+        margin-top: 10px;
+        margin-left: 230px;
+    }
+
+    .avatar-upload {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: 90px;
+    }
+
+        .avatar-upload label:first-child {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+        border: 1px solid #000;
+        padding: 5px 10px;
+        border-radius: 4px;
+        margin-left: 32px;
+    }
+
+    .back {
+        margin-left: 230px;
+    }
+</style>
+
+@using (Html.BeginForm("RegisterEmp", "Bai5_65133141", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h3>THÔNG TIN THÀNH VIÊN ĐĂNG KÝ</h3>
+        <hr style="margin-bottom:30px; margin-top:35px;" />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.EmpID, "Mã số nhân viên", htmlAttributes: new { @class = "col-md-2 col-form-label" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.EmpID, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.EmpID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Name, "Họ tên", htmlAttributes: new { @class = "col-sm-2 col-form-label" })
+            <div class="col-sm-10">
+                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group row mb-3">
+            @Html.LabelFor(model => model.BirthOfDate, "Ngày sinh", htmlAttributes: new { @class = "col-sm-2 col-form-label" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.BirthOfDate, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.BirthOfDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "col-md-2 col-form-label" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Password, "Mật khẩu", htmlAttributes: new { @class = "col-md-2 col-form-label" })
+            <div class="col-md-10">
+                @Html.PasswordFor(model => model.Password, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Department, "Đơn vị", htmlAttributes: new { @class = "col-md-2 col-form-label" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Department, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Department, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="avatar-upload">
+            <label for="AvatarUpload">Ảnh đại diện</label>
+            <label for="AvatarUpload" class="btn btn-secondary">Chọn tệp</label>
+            <input type="file" id="AvatarUpload" name="Avatar" style="display:none" />
+            <span id="fileName">Không có tệp nào được chọn</span>
+        </div>
+        <script>
+        document.getElementById("AvatarUpload").addEventListener("change", function () {
+            var fileName = this.files.length > 0 ? this.files[0].name : "Không có tệp nào được chọn";
+            document.getElementById("fileName").textContent = fileName;
+        });
+        </script>
+        <div class="form-group">
+            <div class="col-md-10 offset-md-2">
+                <input type="submit" value="Đăng ký" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div class="back">
+    @Html.ActionLink("Back to List", "RegisterEmp")
+</div>

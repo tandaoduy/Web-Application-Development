@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    <link href="~/Content/styleAdmin.css" rel="stylesheet" />
+</head>
+<body style="margin-top:0px;">
+    <!-- Banner tiêu đề -->
+    <div id="banner" style="top:0px;position:absolute;">
+        HỆ THỐNG QUẢN LÝ TIN TỨC
+    </div>
+
+    <!-- Thanh menu -->
+    <div id="menu" style="margin-top:4%;">
+        <div>
+            @Html.ActionLink("Danh sách ", "../TinTucs_65133141/Index", null, new { @class = "a" }) &nbsp;|&nbsp;
+            @Html.ActionLink("Tìm kiếm", "../TinTucs_65133141/TimKiemTT_65133141", null, new { @class = "a" }) &nbsp;|&nbsp;
+            @Html.ActionLink("Thêm mới", "../TinTucs_65133141/Create", null, new { @class = "a" }) &nbsp;|&nbsp;
+            @Html.ActionLink("Giới thiệu", "../TinTucs_65133141/GioiThieu_65133141", null, new { @class = "a" })
+            <hr style="display: block;border-top: 3px solid aqua; margin: 8px 0;" />
+        </div>
+        <div>
+            <p align="right">@ViewBag.NguoiDung</p>
+        </div>
+    </div>
+
+    <!-- Nội dung trang -->
+    <div id="content">
+        @RenderBody()
+    </div>
+
+    <!-- Footer -->
+    <div id="footer">
+        Copyright &copy; @DateTime.Now.Year - Hệ thống Quản lý Tin tức
+    </div>
+</body>
+</html>

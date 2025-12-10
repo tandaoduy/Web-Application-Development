@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Thi_65133141_De2Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="LoaiTinTuc">
+    <Key>
+      <PropertyRef Name="MaLTT" />
+    </Key>
+    <Property Name="MaLTT" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="TenLTT" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TinTuc">
+    <Key>
+      <PropertyRef Name="MaTT" />
+    </Key>
+    <Property Name="MaTT" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="TieuDe" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="NgonNgu" Type="bit" Nullable="false" />
+    <Property Name="NguoiDang" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="NgayDang" Type="date" Nullable="false" />
+    <Property Name="AnhDaiDien" Type="nvarchar" MaxLength="255" />
+    <Property Name="MaLTT" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="GhiChu" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <Association Name="FK__TinTuc__MaLTT__398D8EEE">
+    <End Role="LoaiTinTuc" Type="Self.LoaiTinTuc" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="TinTuc" Type="Self.TinTuc" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LoaiTinTuc">
+        <PropertyRef Name="MaLTT" />
+      </Principal>
+      <Dependent Role="TinTuc">
+        <PropertyRef Name="MaLTT" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="TinTuc_TimKiem" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="MaTT" Type="nvarchar" Mode="In" />
+    <Parameter Name="TieuDe" Type="nvarchar" Mode="In" />
+    <Parameter Name="NgonNgu" Type="bit" Mode="In" />
+    <Parameter Name="NguoiDang" Type="nvarchar" Mode="In" />
+    <Parameter Name="MaLTT" Type="nvarchar" Mode="In" />
+  </Function>
+  <EntityContainer Name="Thi_65133141_De2ModelStoreContainer">
+    <EntitySet Name="LoaiTinTuc" EntityType="Self.LoaiTinTuc" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TinTuc" EntityType="Self.TinTuc" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__TinTuc__MaLTT__398D8EEE" Association="Self.FK__TinTuc__MaLTT__398D8EEE">
+      <End Role="LoaiTinTuc" EntitySet="LoaiTinTuc" />
+      <End Role="TinTuc" EntitySet="TinTuc" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

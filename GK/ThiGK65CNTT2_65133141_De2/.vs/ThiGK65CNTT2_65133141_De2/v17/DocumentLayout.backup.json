@@ -1,0 +1,197 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\gioithieu_65133141.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|solutionrelative:thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\gioithieu_65133141.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|d:\\ntu\\cntt\\code\\web-application-development\\gk\\thigk65cntt2_65133141_de2\\thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\timkiemtt_65133141.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|solutionrelative:thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\timkiemtt_65133141.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\thigk65cntt2_65133141_de2\\controllers\\tintucs_65133141controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|solutionrelative:thigk65cntt2_65133141_de2\\controllers\\tintucs_65133141controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\thigk65cntt2_65133141_de2\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|solutionrelative:thigk65cntt2_65133141_de2\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|solutionrelative:thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|solutionrelative:thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|solutionrelative:thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|solutionrelative:thigk65cntt2_65133141_de2\\views\\tintucs_65133141\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\thigk65cntt2_65133141_de2\\models\\modelgk65cntt2_65133141.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|solutionrelative:thigk65cntt2_65133141_de2\\models\\modelgk65cntt2_65133141.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\thigk65cntt2_65133141_de2\\content\\styleadmin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{FFE67CDA-1027-4ABA-BB85-2D572D42A1AF}|ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2.csproj|solutionrelative:thigk65cntt2_65133141_de2\\content\\styleadmin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TimKiemTT_65133141.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\TimKiemTT_65133141.cshtml",
+              "RelativeDocumentMoniker": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\TimKiemTT_65133141.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\TimKiemTT_65133141.cshtml",
+              "RelativeToolTip": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\TimKiemTT_65133141.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-31T17:13:16.758Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Edit.cshtml",
+              "RelativeDocumentMoniker": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Edit.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Edit.cshtml",
+              "RelativeToolTip": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Edit.cshtml",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAEEAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-31T16:59:25.898Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Index.cshtml",
+              "RelativeDocumentMoniker": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Index.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Index.cshtml",
+              "RelativeToolTip": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Index.cshtml",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAiwHYAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-31T15:56:20.52Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GioiThieu_65133141.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\GioiThieu_65133141.cshtml",
+              "RelativeDocumentMoniker": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\GioiThieu_65133141.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\GioiThieu_65133141.cshtml*",
+              "RelativeToolTip": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\GioiThieu_65133141.cshtml*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-31T16:07:13.596Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TinTucs_65133141Controller.cs",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Controllers\\TinTucs_65133141Controller.cs",
+              "RelativeDocumentMoniker": "ThiGK65CNTT2_65133141_De2\\Controllers\\TinTucs_65133141Controller.cs",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Controllers\\TinTucs_65133141Controller.cs",
+              "RelativeToolTip": "ThiGK65CNTT2_65133141_De2\\Controllers\\TinTucs_65133141Controller.cs",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAkwMEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-31T15:56:03.995Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_LayoutAdmin.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeDocumentMoniker": "ThiGK65CNTT2_65133141_De2\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeToolTip": "ThiGK65CNTT2_65133141_De2\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABQAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-31T15:57:03.487Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Details.cshtml",
+              "RelativeDocumentMoniker": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Details.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Details.cshtml",
+              "RelativeToolTip": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Details.cshtml",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAkwEkAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-31T16:47:23.425Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Create.cshtml",
+              "RelativeDocumentMoniker": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Create.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Create.cshtml",
+              "RelativeToolTip": "ThiGK65CNTT2_65133141_De2\\Views\\TinTucs_65133141\\Create.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAAEIAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-31T16:11:17.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ModelGK65CNTT2_65133141.edmx [Diagram1]",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Models\\ModelGK65CNTT2_65133141.edmx",
+              "RelativeDocumentMoniker": "ThiGK65CNTT2_65133141_De2\\Models\\ModelGK65CNTT2_65133141.edmx",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Models\\ModelGK65CNTT2_65133141.edmx [Diagram1]",
+              "RelativeToolTip": "ThiGK65CNTT2_65133141_De2\\Models\\ModelGK65CNTT2_65133141.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2025-10-31T15:51:23.696Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "styleAdmin.css",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Content\\styleAdmin.css",
+              "RelativeDocumentMoniker": "ThiGK65CNTT2_65133141_De2\\Content\\styleAdmin.css",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK65CNTT2_65133141_De2\\ThiGK65CNTT2_65133141_De2\\Content\\styleAdmin.css",
+              "RelativeToolTip": "ThiGK65CNTT2_65133141_De2\\Content\\styleAdmin.css",
+              "ViewState": "AgIAABkAAAAAAAAAAAAgwC8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-31T15:52:55.998Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

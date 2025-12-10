@@ -1,0 +1,184 @@
+﻿@model IEnumerable<ThiGK2025_65133141.Models.GiangVien>
+
+@{
+    ViewBag.Title = "DANH SÁCH GIẢNG VIÊN";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+    // Khởi tạo WebGrid
+    var grid = new WebGrid(
+        Model,
+        canPage: true,             // Cho phép phân trang
+        defaultSort: "MaGV",      // Mặc định sắp xếp theo Tên GV
+        rowsPerPage: 2);           // Hiển thị 5 dòng mỗi trang (có thể thay đổi)
+
+    // Tên Controller để tạo link chức năng
+    var controllerName = "GiangViens_65133141";
+}
+
+<style type="text/css">
+    /* --- Bắt đầu Styles từ code mẫu trước (danh sách công nhân) --- */
+    h2 {
+        text-align: center;
+        color: #000;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .grid-footer {
+        color: #000;
+        font: 17px Calibri;
+        text-align: center;
+        font-weight: bold;
+    }
+
+        .grid-footer a {
+            background-color: #ffffff;
+            color: blue;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            padding: 1px 10px 2px 10px;
+        }
+
+            .grid-footer a:hover {
+                color: #FFAD33;
+            }
+
+    .alternatingRowStyle {
+        background-color: aliceblue;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+        .table th {
+            background-color: #f2f2f2; /* Xám nhạt */
+            color: #000;
+            text-align: center;
+            padding: 8px;
+            border-bottom: 1px solid #ccc;
+            font-weight: bold;
+        }
+
+        /* Vô hiệu hóa click và giữ font-weight/màu cho header */
+        .table thead a {
+            color: #000 !important;
+            font-weight: bold !important;
+            text-decoration: none !important;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .table td {
+            text-align: center;
+            padding: 6px;
+            border-bottom: 1px solid #ccc;
+        }
+
+    .btn-detail {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+        margin: 0 5px;
+    }
+
+    .btn-edit {
+        color: #ffc107;
+        margin: 0 5px;
+    }
+    /* Màu vàng */
+    .btn-delete {
+        color: #dc3545;
+        margin: 0 5px;
+    }
+    /* Màu đỏ */
+
+
+    .action-links a:hover {
+        text-decoration: underline;
+    }
+    /* --- Hết Styles --- */
+</style>
+
+<h2>@ViewBag.Title</h2>
+
+@* Sử dụng WebGrid để hiển thị dữ liệu *@
+@grid.GetHtml(
+    tableStyle: "table table-bordered table-hover",
+    footerStyle: "grid-footer",
+    fillEmptyRows: false,
+    mode: WebGridPagerModes.Numeric,
+    alternatingRowStyle: "alternatingRowStyle",
+    columns: new[]
+    {
+        // 1. Cột STT
+        grid.Column(
+            header: "STT",
+            format: item => item.WebGrid.Rows.IndexOf(item) + 1 + (grid.PageIndex * grid.RowsPerPage),
+            style: "stt-column"
+        ),
+
+        // 2. Mã GV
+        grid.Column("MaGV", "Mã GV"),
+
+        // 3. Họ GV
+        grid.Column("HoGV", "Họ giảng viên"),
+
+        // 4. Tên GV
+        grid.Column("TenGV", "Tên giảng viên"),
+        // 7. Giới tính (Nam/Nữ)
+        grid.Column(
+        "GioiTinh",
+        "Giới tính",
+        format: @<text>
+        @* Giả sử True là Nam, False là Nữ cho Giảng viên *@
+        @((item.GioiTinh == true) ? "Nam" : "Nữ")
+            </text>
+     ),
+
+        // 6. Ngày sinh (định dạng dd/MM/yyyy)
+        grid.Column(
+        "NgaySinh",
+        "Ngày sinh",
+        format: @<text>@string.Format("{0:dd/MM/yyyy}", item.NgaySinh)</text>
+        ),
+        // 5. Ảnh đại diện (AnhGV)
+        grid.Column(
+        "AnhGV",
+        "Ảnh giảng viên",
+        format: @<text>
+            @{
+                                   // Logic xử lý đường dẫn ảnh tương tự mẫu CongNhan/ThanhVien
+                                   var imgSrc = string.IsNullOrEmpty(item.AnhGV)
+                                       ? Url.Content("~/Content/Images/no-avatar.png")
+                                       : (item.AnhGV.StartsWith("~") || item.AnhGV.StartsWith("/")
+                                           ? Url.Content(item.AnhGV)
+                                           : Url.Content("~/Content/Images/" + item.AnhGV));
+            }
+            <div style="display:flex;justify-content:center;">
+                <img src="@imgSrc"
+                     alt="Ảnh đại diện"
+                     style="width:70px;height:70px;border-radius:50%;object-fit:cover;
+                                                border:2px solid #ccc;box-shadow:0 0 4px rgba(0,0,0,0.2);" />
+            </div>
+        </text>
+        ),
+        // 8. Email
+        grid.Column("Email", "Email"),
+
+        // 9. Bộ môn (Dùng thuộc tính điều hướng BoMon.TenBM)
+        grid.Column("BoMon.TenBM", "Bộ môn"),
+
+        // 10. Chức năng (Edit, Details, Delete)
+        grid.Column(
+        "",
+        header: "",
+        format: @<text>
+            <div class="action-links">
+                <a href="@Url.Action("Delete", controllerName, new { id = item.MaGV })" class="btn-delete">Xóa</a>
+            </div>
+        </text>
+        )
+        }
+        )

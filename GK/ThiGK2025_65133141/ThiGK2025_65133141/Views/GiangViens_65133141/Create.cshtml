@@ -1,0 +1,193 @@
+﻿@model ThiGK2025_65133141.Models.GiangVien
+
+@{
+    ViewBag.Title = "Thêm giảng viên";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    // Tên Controller để dùng trong Html.BeginForm và ActionLink
+    var controllerName = "GiangViens_65133141";
+}
+
+<style>
+    /* Tiêu đề */
+    h3 {
+        color: #000;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    /* Container chính của form */
+    .form-horizontal {
+        margin-left: 20px; /* Đẩy toàn bộ form thẳng hàng với tiêu đề */
+        width: 600px; /* Giới hạn chiều rộng form */
+    }
+
+    /* Các nhóm label - input */
+    .form-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+        .form-group label {
+            width: 160px;
+            font-weight: bold;
+            text-align: right;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+    /* Input, select */
+    .form-control,
+    .form-control-input,
+    .form-control-select {
+        flex-grow: 1;
+        max-width: 300px;
+        box-sizing: border-box;
+        padding: 6px 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        height: 34px;
+    }
+
+    /* Radio button (Giới tính) */
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        flex-grow: 1;
+    }
+
+        .checkbox-group label {
+            width: auto !important;
+            font-weight: normal;
+            margin-right: 8px;
+            text-align: left;
+        }
+
+        .checkbox-group input[type="radio"] {
+            margin-right: 15px;
+        }
+
+    /* File input */
+    .file-input-wrapper {
+        display: flex;
+        align-items: center;
+        flex-grow: 1;
+        max-width: 300px;
+    }
+
+    /* Thông báo lỗi */
+    .text-danger {
+        display: block;
+        margin-left: 170px; /* Canh thẳng cột input */
+        color: red;
+        font-size: 13px;
+        margin-top: 3px;
+    }
+
+    /* Nút Thêm */
+    .submit-group {
+        margin-left: 170px; /* Thẳng hàng với input */
+        margin-top: 20px;
+    }
+
+    .btn-default {
+        padding: 6px 15px;
+        border: 1px solid #000;
+        background-color: #f8f8f8;
+        cursor: pointer;
+        text-decoration: none;
+        color: #333;
+        border-radius: 4px;
+    }
+
+        .btn-default:hover {
+            background-color: #e0e0e0;
+        }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+        border: 1px solid #007bff;
+        margin-right: 10px;
+    }
+</style>
+
+<h3>THÔNG TIN GIẢNG VIÊN</h3>
+
+@* Bắt đầu Form, sử dụng enctype để upload file *@
+@using (Html.BeginForm("Create", controllerName, FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @* 1. Mã giảng viên *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.MaGV, "Mã giảng viên")
+            @Html.EditorFor(m => m.MaGV, new { htmlAttributes = new { @class = "form-control-input" } })
+            @Html.ValidationMessageFor(m => m.MaGV, "", new { @class = "text-danger" })
+        </div>
+
+        @* 2. Họ giảng viên *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.HoGV, "Họ giảng viên")
+            @Html.EditorFor(m => m.HoGV, new { htmlAttributes = new { @class = "form-control-input" } })
+            @Html.ValidationMessageFor(m => m.HoGV, "", new { @class = "text-danger" })
+        </div>
+
+        @* 3. Tên giảng viên *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.TenGV, "Tên giảng viên")
+            @Html.EditorFor(m => m.TenGV, new { htmlAttributes = new { @class = "form-control-input" } })
+            @Html.ValidationMessageFor(m => m.TenGV, "", new { @class = "text-danger" })
+        </div>
+
+        @* 4. Ngày sinh *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.NgaySinh, "Ngày sinh")
+            @Html.TextBoxFor(m => m.NgaySinh, "{0:yyyy-MM-dd}", new { @class = "form-control-input", type = "date" })
+            @Html.ValidationMessageFor(m => m.NgaySinh, "", new { @class = "text-danger" })
+        </div>
+
+        @* 5. Giới tính (Radio button) *@
+        <div class="form-group">
+            @Html.Label("Giới tính")
+            <div class="checkbox-group">
+                <label>Nam</label> @Html.RadioButtonFor(m => m.GioiTinh, "True", new { @checked = "checked" })
+                <label>Nữ</label> @Html.RadioButtonFor(m => m.GioiTinh, "False")
+            </div>
+            @Html.ValidationMessageFor(m => m.GioiTinh, "", new { @class = "text-danger" })
+        </div>
+
+        @* 6. Email *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Email, "Email")
+            @Html.EditorFor(m => m.Email, new { htmlAttributes = new { @class = "form-control-input" } })
+            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+        </div>
+
+        @* 7. Ảnh đại diện *@
+        <div class="form-group">
+            @Html.Label("Ảnh đại diện")
+            <div class="file-input-wrapper">
+                <input type="file" name="AnhGVFile" id="AnhGVFile" accept="image/*" />
+                @Html.ValidationMessageFor(m => m.AnhGV, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* 8. Bộ môn *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.MaBM, "Bộ môn")
+            @* ViewBag.MaBM phải được truyền từ Controller *@
+            @Html.DropDownListFor(m => m.MaBM, (SelectList)ViewBag.MaBM, "Chọn Bộ môn", new { @class = "form-control-select" })
+            @Html.ValidationMessageFor(m => m.MaBM, "", new { @class = "text-danger" })
+        </div>
+
+        @* Nút Thêm (Submit) *@
+        <div class="submit-group">
+            <input type="submit" value="Thêm" class="btn btn-default btn-primary" />
+        </div>
+    </div>
+}

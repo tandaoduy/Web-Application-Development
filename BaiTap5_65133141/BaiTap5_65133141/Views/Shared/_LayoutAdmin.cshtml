@@ -1,0 +1,44 @@
+﻿@{
+    var path = Server.MapPath("/banner.txt");
+    var fileImage = System.IO.File.ReadAllText(path);
+    ViewBag.image = "/Images/" + fileImage;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/styleAdmin.css" rel="stylesheet" />
+</head>
+<body style="margin-top:0;">
+    <div id="banner" style="display:flex;">
+        <img src=@ViewBag.image />
+        <div class="content">
+            <h2 style="color: #ffffff; text-shadow: 8px 3px 4px rgba(30,10,20,0.8); ">
+                TRƯỜNG ĐẠI HỌC NHA TRANG
+                <br /> NHA TRANG UNIVERSITY
+                <h5 style="color: yellow; text-shadow: 8px 3px 4px rgba(30,10,20,0.8); ">
+                    Địa chỉ: 02 Nguyễn Đình Chiểu - Nha Trang - Khánh Hòa     Điện thoại: 02583831149     Fax: 02583831147
+                </h5>
+            </h2>
+        </div>
+        <img src="~/Images/huanchuong (1).png" />
+    </div>
+    <div id="menu" style="margin-top:10px;">
+        <div>
+            @Html.ActionLink("TRANG CHỦ", "Index", "BaiTap5_65133141", new { @class = "a" }) &nbsp;|&nbsp;
+            @Html.ActionLink("ĐĂNG KÝ", "RegisterEmp", "BaiTap5_65133141", new { @class = "a" })&nbsp;|&nbsp;
+            @Html.ActionLink("GỬI EMAIL", "SendMail", "BaiTap5_65133141", new { @class = "a" }) &nbsp;|&nbsp;
+            @Html.ActionLink("THAY ĐỔI BANNER", "ChangeBanner", "BaiTap5_65133141", new { @class = "a" })
+            <hr style="margin-top:10px; margin-bottom:40px;" />
+        </div>
+    </div>
+    <div id="content">
+        @RenderBody()
+    </div>
+    <div id="footer" style="margin-top:40px;">
+        Copyright &copy; @DateTime.Now.Year
+    </div>
+</body>
+</html>

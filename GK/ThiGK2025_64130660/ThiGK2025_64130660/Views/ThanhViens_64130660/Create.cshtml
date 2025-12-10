@@ -1,0 +1,200 @@
+﻿@model ThiGK2025_64130660.Models.ThanhVien
+
+@{
+    ViewBag.Title = "Thêm thành viên";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    /* Tiêu đề */
+    h3 {
+        color: #000;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    /* Container chính của form */
+    .form-horizontal {
+        margin-left: 20px; /* Đẩy toàn bộ form thẳng hàng với tiêu đề */
+        width: 600px; /* Giới hạn chiều rộng form */
+    }
+
+    /* Các nhóm label - input */
+    .form-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+        .form-group label {
+            width: 160px;
+            font-weight: bold;
+            text-align: right;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+    /* Input, select */
+    .form-control,
+    .form-control-input,
+    .form-control-select {
+        flex-grow: 1;
+        max-width: 300px;
+        box-sizing: border-box;
+        padding: 6px 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        height: 34px;
+    }
+
+    /* Radio button (Giới tính) */
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        flex-grow: 1;
+    }
+
+        .checkbox-group label {
+            width: auto !important;
+            font-weight: normal;
+            margin-right: 8px;
+            text-align: left;
+        }
+
+        .checkbox-group input[type="radio"] {
+            margin-right: 15px;
+        }
+
+    /* File input */
+    .file-input-wrapper {
+        display: flex;
+        align-items: center;
+        flex-grow: 1;
+        max-width: 300px;
+    }
+
+    /* Thông báo lỗi */
+    .text-danger {
+        display: block;
+        margin-left: 170px; /* Canh thẳng cột input */
+        color: red;
+        font-size: 13px;
+        margin-top: 3px;
+    }
+
+    /* Nút Thêm */
+    .submit-group {
+        margin-left: 170px; /* Thẳng hàng với input */
+        margin-top: 20px;
+    }
+
+    .btn-default {
+        padding: 6px 15px;
+        border: 1px solid #000;
+        background-color: #f8f8f8;
+        cursor: pointer;
+        text-decoration: none;
+        color: #333;
+        border-radius: 4px;
+    }
+
+        .btn-default:hover {
+            background-color: #e0e0e0;
+        }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+        border: 1px solid #007bff;
+        margin-right: 10px;
+    }
+</style>
+
+<h3>THÔNG TIN THÀNH VIÊN</h3>
+
+@using (Html.BeginForm("Create", "ThanhViens_64130660", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @* 1. Mã thành viên *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.MaTV, "Mã thành viên")
+            @Html.EditorFor(m => m.MaTV, new { htmlAttributes = new { @class = "form-control-input" } })
+            @Html.ValidationMessageFor(m => m.MaTV, "", new { @class = "text-danger" })
+        </div>
+
+        @* 2. Họ thành viên *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.HoTV, "Họ thành viên")
+            @Html.EditorFor(m => m.HoTV, new { htmlAttributes = new { @class = "form-control-input" } })
+            @Html.ValidationMessageFor(m => m.HoTV, "", new { @class = "text-danger" })
+        </div>
+
+        @* 3. Tên thành viên *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.TenTV, "Tên thành viên")
+            @Html.EditorFor(m => m.TenTV, new { htmlAttributes = new { @class = "form-control-input" } })
+            @Html.ValidationMessageFor(m => m.TenTV, "", new { @class = "text-danger" })
+        </div>
+
+        @* 4. Ảnh đại diện *@
+        <div class="form-group">
+            @Html.Label("Ảnh đại diện")
+            <div class="file-input-wrapper">
+                @* Cần sử dụng input type="file" để upload file *@
+                <input type="file" name="Avatar" id="Avatar" accept="image/*" />
+                @Html.ValidationMessageFor(m => m.AnhDaiDien, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* 5. Ngày sinh *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.NgaySinh, "Ngày sinh")
+            @* Sử dụng type="date" để có icon lịch *@
+            @Html.TextBoxFor(m => m.NgaySinh, "{0:yyyy-MM-dd}", new { @class = "form-control-input", type = "date" })
+            @Html.ValidationMessageFor(m => m.NgaySinh, "", new { @class = "text-danger" })
+        </div>
+
+        @* 6. Giới tính (Radio button) *@
+        <div class="form-group">
+            @Html.Label("Giới tính")
+            <div class="checkbox-group">
+                @* Giả sử True là Nam (theo hình ảnh radio button đầu tiên được check), False là Nữ *@
+                <label>Nam</label> @Html.RadioButtonFor(m => m.GioiTinh, "True", new { @checked = "checked" }) 
+                <label>Nữ</label> @Html.RadioButtonFor(m => m.GioiTinh, "False")
+            </div>
+            @Html.ValidationMessageFor(m => m.GioiTinh, "", new { @class = "text-danger" })
+        </div>
+
+        @* 7. Email *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.Email, "Email")
+            @Html.EditorFor(m => m.Email, new { htmlAttributes = new { @class = "form-control-input" } })
+            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+        </div>
+
+        @* 8. Địa chỉ *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.DiaChi, "Địa chỉ")
+            @Html.EditorFor(m => m.DiaChi, new { htmlAttributes = new { @class = "form-control-input" } })
+            @Html.ValidationMessageFor(m => m.DiaChi, "", new { @class = "text-danger" })
+        </div>
+
+        @* 9. Tỉnh *@
+        <div class="form-group">
+            @Html.LabelFor(m => m.MaTinh, "Tỉnh")
+            @* Sử dụng DropDownListFor với ViewBag.MaTinh *@
+            @Html.DropDownListFor(m => m.MaTinh, (SelectList)ViewBag.MaTinh, "Chọn Tỉnh", new { @class = "form-control-select" })
+            @Html.ValidationMessageFor(m => m.MaTinh, "", new { @class = "text-danger" })
+        </div>
+
+        @* Nút Thêm (Submit) *@
+        <div class="submit-group">
+            <input type="submit" value="Thêm" class="btn btn-default btn-primary" />
+        </div>
+    </div>
+}

@@ -1,0 +1,117 @@
+﻿@model IEnumerable<ThiGK65CNTT2_65133141.Models.CongNhan>
+
+@{
+    ViewBag.Title = "Tìm kiếm công nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var grid = new WebGrid(Model, canPage: true, defaultSort: "TenCN", rowsPerPage: 2);
+}
+
+<style>
+    .table1 {
+        width: 800px;
+        margin: 10px auto;
+    }
+
+        .table1 td {
+            padding: 6px;
+            vertical-align: middle;
+        }
+
+    .search-input {
+        width: 100%;
+        padding: 6px;
+        box-sizing: border-box;
+    }
+
+    .btn-blue {
+        width: 100px;
+        background-color: blue;
+        color: white;
+        border: 0;
+        padding: 6px;
+        cursor: pointer;
+    }
+
+    .grid-footer {
+        color: #000;
+        font: 17px Calibri;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .alternatingRowStyle {
+        background-color: aliceblue;
+    }
+</style>
+
+<h2 style="text-align:center;">TÌM KIẾM THÔNG TIN CÔNG NHÂN</h2>
+
+@using (Html.BeginForm("TimKiemCN", "CongNhans_65133141", FormMethod.Get))
+{
+    <table class="table1">
+        <tr>
+            <td style="width:140px"><b>Họ / Tên</b></td>
+            <td>
+                @{
+                    var hoTenValue = (ViewBag.HoTen as string) ?? (ViewBag.hoTen as string) ?? "";
+                }
+                @Html.TextBox("hoTen", hoTenValue, new { @class = "search-input", placeholder = "Nhập họ hoặc tên" })
+            </td>
+            <td style="width:140px"><b>Tổ quản lý</b></td>
+            <td>
+                @{
+                    var maToItems = ViewBag.MaTo as IEnumerable<System.Web.Mvc.SelectListItem>
+                                    ?? new List<System.Web.Mvc.SelectListItem>();
+                }
+                @Html.DropDownList("maTo", maToItems, "Tất cả", new { @class = "search-input" })
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>
+                <input type="submit" value="Tìm kiếm" class="btn-blue" />
+                <input type="button" value="Nhập mới" class="btn-blue" style="margin-left:8px"
+                       onclick="location.href='@Url.Action("TimKiemCN","CongNhans_65133141")'" />
+            </td>
+        </tr>
+    </table>
+}
+
+<div id="gridContent">
+    <h3 style="text-align:center;">DANH SÁCH CÔNG NHÂN HIỆN CÓ</h3>
+
+    @grid.GetHtml(
+        tableStyle: "table table-bordered table-hover",
+        footerStyle: "grid-footer",
+        fillEmptyRows: true,
+        mode: WebGridPagerModes.Numeric,
+        alternatingRowStyle: "alternatingRowStyle",
+        columns: new[] {
+            grid.Column(header: "STT", format: (item) => (grid.Rows.IndexOf(item) + 1 + grid.PageIndex * grid.RowsPerPage)),
+            grid.Column("MaCN","Mã CN"),
+            grid.Column("HoCN","Họ CN"),
+            grid.Column("TenCN","Tên CN"),
+            grid.Column("AnhDaiDien","Ảnh đại diện", format: @<text>
+    @{
+                    var value = item.AnhDaiDien as string;
+                    var imgSrc = string.IsNullOrEmpty(value)
+                        ? Url.Content("~/Content/Images/no-avatar.png")
+                        : (value.StartsWith("~") || value.StartsWith("/")
+                            ? Url.Content(value)
+                            : Url.Content("~/Content/Images/" + value));
+    }
+    <div style="display:flex;justify-content:center;">
+        <img src="@imgSrc" alt="Ảnh" style="width:70px;height:70px;border-radius:50%;object-fit:cover;" />
+    </div>
+            </text>),
+     grid.Column("NgaySinh","Ngày sinh", format:@<text>@(item.NgaySinh != null ? item.NgaySinh.ToString("dd/MM/yyyy") : "")</text>),
+grid.Column("GioiTinh","Giới tính", format:@<text>@( (item.GioiTinh == true) ? "Nam" : "Nữ" )</text>),
+grid.Column("SoDT","Số điện thoại"),
+grid.Column("DiaChi","Địa chỉ"),
+grid.Column("ToQuanLy.TenTo","Tổ quản lý"),
+grid.Column(format: (item) => Html.ActionLink("Xem chi tiết", "Details", "CongNhans_65133141", new { id = item.MaCN }, null))
+}
+)
+</div>

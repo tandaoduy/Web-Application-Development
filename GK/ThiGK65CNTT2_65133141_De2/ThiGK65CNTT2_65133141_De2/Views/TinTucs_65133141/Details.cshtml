@@ -1,0 +1,77 @@
+﻿@model ThiGK65CNTT2_65133141_De2.Models.TinTuc
+
+@{
+    ViewBag.Title = "CHI TIẾT TIN TỨC";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+    // Xử lý Ngôn ngữ (BIT: True=Việt, False=Anh)
+    string ngonNguText = "";
+    if (Model != null)
+    {
+        ngonNguText = (Model.NgonNgu == true) ? "Tiếng Việt" : "Tiếng Anh";
+    }
+
+    // Xử lý Ảnh đại diện (Sao chép logic từ mẫu Công nhân)
+    var img = Model?.AnhDaiDien as string;
+    var imgSrc = string.IsNullOrEmpty(img)
+        ? Url.Content("~/Content/Images/no-avatar.png")
+        : (img.StartsWith("~") || img.StartsWith("/") ? Url.Content(img) : Url.Content("~/Content/Images/" + img));
+}
+
+<table border="1" cellpadding="0" cellspacing="0" style="font-size:14px; margin:20px auto; width:800px;">
+    <tr>
+        <td>
+            <table cellpadding="3" cellspacing="10" style="width:100%;">
+                <caption style="caption-side:top; text-align:center; font-size:18px; font-weight:bold; padding:10px;">
+                    THÔNG TIN CHI TIẾT TIN TỨC
+                </caption>
+                <tr>
+                    @* Ảnh đại diện, dùng rowspan để chiếm 8 hàng *@
+                    <td rowspan="8" style="width:140px; text-align:center;">
+                        <img src="@imgSrc" width="120" height="120" style="border-radius:50%; object-fit:cover; border:2px solid #ccc;" />
+                    </td>
+
+                    <td style="width:150px; font-weight:bold;">Mã TT:</td>
+                    <td>@Html.DisplayFor(model => model.MaTT)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Tiêu đề:</td>
+                    <td>@Html.DisplayFor(model => model.TieuDe)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Ngôn ngữ:</td>
+                    <td>@ngonNguText</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Người đăng:</td>
+                    <td>@Html.DisplayFor(model => model.NguoiDang)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Ngày đăng:</td>
+                    @* Định dạng ngày: dd/MM/yyyy *@
+                <td>@(Model?.NgayDang != null ? Model.NgayDang.ToString("dd/MM/yyyy") : "")</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Loại TT:</td>
+                    @* Hiển thị Tên loại tin tức *@
+                    <td>@Html.DisplayFor(model => model.LoaiTinTuc.TenLTT)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Ảnh đại diện:</td>
+                    @* Hiển thị đường dẫn/tên file ảnh *@
+                    <td>@Html.DisplayFor(model => model.AnhDaiDien)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Ghi chú:</td>
+                    <td>@Html.DisplayFor(model => model.GhiChu)</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<p style="text-align:center;">
+    @Html.ActionLink("Sửa", "Edit", new { id = Model.MaTT }, new { @class = "btn btn-default", style = "padding:6px 12px; text-decoration:none;" })
+    |
+    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-default", style = "padding:6px 12px; text-decoration:none;" })
+</p>

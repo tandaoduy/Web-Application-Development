@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    <link href="~/Content/styleAdmin.css" rel="stylesheet" />
+</head>
+<body style="margin-top:0px;">
+    <!-- Banner tiêu đề -->
+    <div id="banner" style="top:0px;position:absolute;">
+        HỆ THỐNG QUẢN LÝ THÔNG TIN THÀNH VIÊN
+    </div>
+
+    <!-- Thanh menu -->
+    <div id="menu" style="margin-top:4%;">
+        <div>
+            @Html.ActionLink("Giới thiệu", "../ThanhViens_64130660/GioiThieu_64130660", null, new { @class = "a" }) &nbsp;|&nbsp;
+            @Html.ActionLink("Thêm mới", "../ThanhViens_64130660/Create", null, new { @class = "a" }) &nbsp;|&nbsp;
+            @Html.ActionLink("Danh sách ", "../ThanhViens_64130660/Index", null, new { @class = "a" }) &nbsp;|&nbsp;
+            @Html.ActionLink("Tìm kiếm", "../ThanhViens_64130660/TimKiemTV_64130660", null, new { @class = "a" }) &nbsp;
+
+            <hr style="display: block;border-top: 3px solid aqua; margin: 8px 0;" />
+        </div>
+        <div>
+            <p align="right">@ViewBag.NguoiDung</p>
+        </div>
+    </div>
+
+    <!-- Nội dung trang -->
+    <div id="content">
+        @RenderBody()
+    </div>
+
+    <!-- Footer -->
+    <div id="footer">
+        Copyright &copy; @DateTime.Now.Year - Hệ thống Quản lý thông tin thành viên
+    </div>
+</body>
+</html>

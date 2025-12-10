@@ -1,0 +1,15 @@
+﻿@{
+    ViewBag.Title = "ChangeBanner";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+@using (Html.BeginForm("ChangeBanner", "BaiTap5_65133141", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <p>
+        <h3> <b>THAY ĐỔI BANNER</b></h3>
+    </p>
+    <hr style="margin-bottom:30px; margin-top:35px;" />
+    <p>
+        Chọn ảnh làm banner: &nbsp;<input type="file" style="height:30px;" name="banner" accept="image/*" required />
+        <input type="submit" style="height:30px;" value="Thay đổi" /><br>
+    </p>
+}

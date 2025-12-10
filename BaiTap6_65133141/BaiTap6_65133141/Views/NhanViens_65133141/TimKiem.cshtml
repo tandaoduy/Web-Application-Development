@@ -1,0 +1,72 @@
+﻿@model IEnumerable<BaiTap6_65133141.Models.NhanVien>
+
+@{
+    ViewBag.Title = "Tìm kiếm nhân viên";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    int i = 0;
+}
+
+<h2>TÌM KIẾM NHÂN VIÊN</h2>
+
+@using (Html.BeginForm())
+{
+    <label>Nhập mã nhân viên cần tìm:</label>
+    <input type="text" name="maNV" class="form-control" style="width:300px; display:inline-block; margin-left:10px;" />
+    <input type="submit" value="Tìm kiếm" class="btn btn-primary" style="margin-left:10px;" />
+}
+
+<br />
+<h3>DANH SÁCH NHÂN VIÊN</h3>
+
+@if (Model == null || !Model.Any())
+{
+    <p><b>Không có thông tin tìm kiếm.</b></p>
+}
+else
+{
+    <p>
+        @Html.ActionLink("Thêm mới", "Create", null, new { @class = "btn btn-success" })
+    </p>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Mã NV</th>
+                <th>Họ nhân viên</th>
+                <th>Tên nhân viên</th>
+                <th>Giới tính</th>
+                <th>Ngày sinh</th>
+                <th>Lương</th>
+                <th>Ảnh NV</th>
+                <th>Địa chỉ</th>
+                <th>Phòng ban</th>
+                <th>Chức năng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(++i)</td>
+                    <td>@item.MaNV</td>
+                    <td>@item.HoNV</td>
+                    <td>@item.TenNV</td>
+                    <td>@Html.Raw(item.GioiTinh == true ? "Nam" : "Nữ")</td>
+                    <td>@item.NgaySinh.ToString("dd/MM/yyyy")</td>
+                    <td>@String.Format("{0:N0}", item.Luong)</td>
+                    <td>
+                        <img src="~/Images/@item.AnhNV" alt="Ảnh nhân viên" width="80" height="80" style="border-radius:10px;" />
+                    </td>
+                    <td>@item.DiaChi</td>
+                    <td>@item.MaPB</td>
+                    <td>
+                        @Html.ActionLink("Sửa", "Edit", new { id = item.MaNV }) |
+                        @Html.ActionLink("Chi tiết", "Details", new { id = item.MaNV }) |
+                        @Html.ActionLink("Xóa", "Delete", new { id = item.MaNV })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

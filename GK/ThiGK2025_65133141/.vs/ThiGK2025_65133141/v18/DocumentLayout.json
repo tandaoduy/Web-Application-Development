@@ -1,0 +1,177 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\thigk2025_65133141\\controllers\\giangviens_65133141controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|solutionrelative:thigk2025_65133141\\controllers\\giangviens_65133141controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|d:\\ntu\\cntt\\code\\web-application-development\\gk\\thigk2025_65133141\\thigk2025_65133141\\views\\giangviens_65133141\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|solutionrelative:thigk2025_65133141\\views\\giangviens_65133141\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\thigk2025_65133141\\views\\giangviens_65133141\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|solutionrelative:thigk2025_65133141\\views\\giangviens_65133141\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\thigk2025_65133141\\views\\giangviens_65133141\\gioithieu_65133141.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|solutionrelative:thigk2025_65133141\\views\\giangviens_65133141\\gioithieu_65133141.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\thigk2025_65133141\\views\\giangviens_65133141\\timkiemgv_65133141.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|solutionrelative:thigk2025_65133141\\views\\giangviens_65133141\\timkiemgv_65133141.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\thigk2025_65133141\\views\\giangviens_65133141\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|solutionrelative:thigk2025_65133141\\views\\giangviens_65133141\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\thigk2025_65133141\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|solutionrelative:thigk2025_65133141\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\thigk2025_65133141\\content\\styleadmin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|solutionrelative:thigk2025_65133141\\content\\styleadmin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\thigk2025_65133141\\models\\model2025_65133141.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{AA1436DD-F930-4595-841A-8EAC4CD9B2F8}|ThiGK2025_65133141\\ThiGK2025_65133141.csproj|solutionrelative:thigk2025_65133141\\models\\model2025_65133141.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\GiangViens_65133141\\Delete.cshtml",
+              "RelativeDocumentMoniker": "ThiGK2025_65133141\\Views\\GiangViens_65133141\\Delete.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\GiangViens_65133141\\Delete.cshtml",
+              "RelativeToolTip": "ThiGK2025_65133141\\Views\\GiangViens_65133141\\Delete.cshtml",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAgwK0AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002242|",
+              "WhenOpened": "2025-11-01T03:34:44.457Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\GiangViens_65133141\\Create.cshtml",
+              "RelativeDocumentMoniker": "ThiGK2025_65133141\\Views\\GiangViens_65133141\\Create.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\GiangViens_65133141\\Create.cshtml",
+              "RelativeToolTip": "ThiGK2025_65133141\\Views\\GiangViens_65133141\\Create.cshtml",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAAAG8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002242|",
+              "WhenOpened": "2025-11-01T03:24:14.657Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\GiangViens_65133141\\Index.cshtml",
+              "RelativeDocumentMoniker": "ThiGK2025_65133141\\Views\\GiangViens_65133141\\Index.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\GiangViens_65133141\\Index.cshtml",
+              "RelativeToolTip": "ThiGK2025_65133141\\Views\\GiangViens_65133141\\Index.cshtml",
+              "ViewState": "AgIAAKsAAAAAAAAAAAAAAHIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-01T03:12:14.017Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GioiThieu_65133141.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\GiangViens_65133141\\GioiThieu_65133141.cshtml",
+              "RelativeDocumentMoniker": "ThiGK2025_65133141\\Views\\GiangViens_65133141\\GioiThieu_65133141.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\GiangViens_65133141\\GioiThieu_65133141.cshtml",
+              "RelativeToolTip": "ThiGK2025_65133141\\Views\\GiangViens_65133141\\GioiThieu_65133141.cshtml",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAAAGkAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002242|",
+              "WhenOpened": "2025-11-01T03:04:13.436Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GiangViens_65133141Controller.cs",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Controllers\\GiangViens_65133141Controller.cs",
+              "RelativeDocumentMoniker": "ThiGK2025_65133141\\Controllers\\GiangViens_65133141Controller.cs",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Controllers\\GiangViens_65133141Controller.cs",
+              "RelativeToolTip": "ThiGK2025_65133141\\Controllers\\GiangViens_65133141Controller.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABUAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-01T02:50:51.908Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TimKiemGV_65133141.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\GiangViens_65133141\\TimKiemGV_65133141.cshtml",
+              "RelativeDocumentMoniker": "ThiGK2025_65133141\\Views\\GiangViens_65133141\\TimKiemGV_65133141.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\GiangViens_65133141\\TimKiemGV_65133141.cshtml",
+              "RelativeToolTip": "ThiGK2025_65133141\\Views\\GiangViens_65133141\\TimKiemGV_65133141.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002242|",
+              "WhenOpened": "2025-11-01T04:02:25.566Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_LayoutAdmin.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeDocumentMoniker": "ThiGK2025_65133141\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeToolTip": "ThiGK2025_65133141\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABcAAABTAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002242|",
+              "WhenOpened": "2025-11-01T02:52:20.602Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "styleAdmin.css",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Content\\styleAdmin.css",
+              "RelativeDocumentMoniker": "ThiGK2025_65133141\\Content\\styleAdmin.css",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Content\\styleAdmin.css",
+              "RelativeToolTip": "ThiGK2025_65133141\\Content\\styleAdmin.css",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAgwC8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-11-01T02:49:04.6Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Model2025_65133141.edmx [Diagram1]",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Models\\Model2025_65133141.edmx",
+              "RelativeDocumentMoniker": "ThiGK2025_65133141\\Models\\Model2025_65133141.edmx",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\GK\\ThiGK2025_65133141\\ThiGK2025_65133141\\Models\\Model2025_65133141.edmx [Diagram1]",
+              "RelativeToolTip": "ThiGK2025_65133141\\Models\\Model2025_65133141.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2025-11-01T02:46:35.346Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

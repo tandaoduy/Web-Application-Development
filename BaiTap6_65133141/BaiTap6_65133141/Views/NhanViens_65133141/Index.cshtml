@@ -1,0 +1,60 @@
+﻿
+@model IEnumerable<BaiTap6_65133141.Models.NhanVien>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+@Html.AntiForgeryToken()
+<h2>DANH SÁCH NHÂN VIÊN</h2>
+
+<p>
+    @Html.ActionLink("Thêm mới", "Create")
+</p>
+
+@using (Html.BeginForm("Index", "NhanViens_65133141", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <table class="table">
+        <tr>
+            <th>STT</th>
+            <th>Mã NV</th>
+            <th>Họ nhân viên</th>
+            <th>Tên nhân viên</th>
+            <th>Giới tính</th>
+            <th>Ngày sinh</th>
+            <th>Lương</th>
+            <th>Ảnh nhân viên</th>
+            <th>Địa chỉ</th>
+            <th>Phòng ban</th>
+            <th>Chức năng</th>
+        </tr>
+
+        @{
+            int stt = 1;
+        }
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@stt</td>
+                <td>@item.MaNV</td>
+                <td>@Html.DisplayFor(modelItem => item.HoNV)</td>
+                <td>@Html.DisplayFor(modelItem => item.TenNV)</td>
+                <td>@Html.Raw(item.GioiTinh == true ? "Nam" : "Nữ")</td>
+                <td>@item.NgaySinh.ToString("dd/MM/yyyy")</td>
+                <td>@String.Format("{0:N0}", item.Luong)</td>
+                <td>@Html.DisplayFor(modelItem => item.AnhNV)</td>
+                <td>@Html.DisplayFor(modelItem => item.DiaChi)</td>
+                <td>@Html.DisplayFor(modelItem => item.PhongBan.TenPB)</td>
+                <td style="display:flex;gap:10px;">
+                    @Html.ActionLink("Sửa", "Edit", new { id = item.MaNV }) |
+                    @Html.ActionLink("Xem chi tiết", "Details", new { id = item.MaNV }) |
+                    @Html.ActionLink("Xóa", "Delete", new { id = item.MaNV })
+                </td>
+            </tr>
+            stt++;
+        }
+    </table>
+}

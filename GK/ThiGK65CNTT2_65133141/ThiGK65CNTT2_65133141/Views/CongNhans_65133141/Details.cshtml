@@ -1,0 +1,67 @@
+﻿@model ThiGK65CNTT2_65133141.Models.CongNhan
+
+@{
+    ViewBag.Title = "Chi tiết công nhân";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    string gtinh = "";
+    var img = Model?.AnhDaiDien as string;
+    var imgSrc = string.IsNullOrEmpty(img)
+        ? Url.Content("~/Content/Images/no-avatar.png")
+        : (img.StartsWith("~") || img.StartsWith("/") ? Url.Content(img) : Url.Content("~/Content/Images/" + img));
+    if (Model != null)
+    {
+        gtinh = (Model.GioiTinh == true) ? "Nam" : "Nữ";
+    }
+ 
+}
+
+<table border="1" cellpadding="0" cellspacing="0" style="font-size:14px; margin:20px auto; width:800px;">
+    <tr>
+        <td>
+            <table cellpadding="3" cellspacing="10" style="width:100%;">
+                <caption style="caption-side:top; text-align:center; font-size:18px; font-weight:bold; padding:10px;">
+                    THÔNG TIN CHI TIẾT CÔNG NHÂN
+                </caption>
+                <tr>
+                    <td rowspan="9" style="width:140px; text-align:center;">
+                        <img src="@imgSrc" width="120" height="120" style="border-radius:50%; object-fit:cover; border:2px solid #ccc;" />
+                    </td>
+                    <td style="width:150px; font-weight:bold;">Mã công nhân:</td>
+                    <td>@Html.DisplayFor(model => model.MaCN)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Họ công nhân:</td>
+                    <td>@Html.DisplayFor(model => model.HoCN)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Tên công nhân:</td>
+                    <td>@Html.DisplayFor(model => model.TenCN)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Giới tính:</td>
+                    <td>@gtinh</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Ngày sinh:</td>
+                    <td>@(Model?.NgaySinh != null ? Model.NgaySinh.Value.ToString("dd/MM/yyyy") : "")</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Số điện thoại:</td>
+                    <td>@Html.DisplayFor(model => model.SoDT)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Địa chỉ:</td>
+                    <td>@Html.DisplayFor(model => model.DiaChi)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Tổ quản lý:</td>
+                    <td>@Html.DisplayFor(model => model.ToQuanLy.TenTo)</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<p style="text-align:center;">
+    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-default", style = "padding:6px 12px; text-decoration:none;" })
+</p>

@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewBag.Title = "GioiThieu";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<div class="container" style="margin-left:10%;">
+    <h1>ĐẶC TẢ PHẦN MỀM</h1>
+    <p>
+        Để quản lý thông tin nhân viên trong hệ thống, xây dựng website theo các yêu cầu gợi ý sau:
+    </p>
+    <p>
+        a.Thiết kế CSDL có tên QLNV gồm 2 bảng dữ liệu:
+        <ul class="list-dash">
+            <p>Phòng ban (<span class="kbd">Mã phòng ban</span>, <span class="kbd">Tên phòng ban</span>)</p>
+            <p>Nhân viên (<span class="kbd">Mã NV</span>, <span class="kbd">Họ NV</span>, <span class="kbd">Tên NV</span>, <span class="kbd">Giới tính</span>, <span class="kbd">Ngày sinh</span>, <span class="kbd">Lương</span>, <span class="kbd">Ảnh NV</span>, <span class="kbd">Địa chỉ</span>, <span class="kbd">Mã phòng ban</span>)</p>
+        </ul>
+    </p>
+    <p>b.Tạo Entity Data Model (EDM) cho CSDL trên.</p>
+    <p>
+        c.Xây dựng các chức năng cho phép quản trị:
+        <ul class="list-dash">
+            <p>Quản lý Phòng ban</p>
+            <p>Quản lý Nhân viên (thêm, sửa, xóa, hiển thị danh sách)</p>
+        </ul>
+    </p>
+    <p>
+        d.Tìm kiếm thông tin liên quan đến nhân viên theo: Mã nhân viên, họ tên, giới tính, địa chỉ, phòng ban.
+    </p>
+
+
+</div>
+

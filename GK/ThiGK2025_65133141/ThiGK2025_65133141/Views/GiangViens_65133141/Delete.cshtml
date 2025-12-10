@@ -1,0 +1,182 @@
+﻿@model ThiGK2025_65133141.Models.GiangVien
+
+
+@{
+    ViewBag.Title = "XÓA GIẢNG VIÊN";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var controllerName = "GiangViens_65133141";
+
+    string gtinh = (Model?.GioiTinh == true) ? "Nam" : "Nữ";
+
+    var img = Model?.AnhGV as string;
+    var imgSrc = string.IsNullOrEmpty(img)
+        ? Url.Content("~/Content/Images/no-avatar.png")
+        : (img.StartsWith("~") || img.StartsWith("/") ? Url.Content(img) : Url.Content("~/Content/Images/" + img));
+}
+
+<style>
+    /* ====== Tiêu đề chính ====== */
+    h2 {
+        text-align: center;
+        color: #000;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+
+    .warning {
+        text-align: center;
+        color: darkred;
+        font-weight: bold;
+        margin: 15px 0 25px 0;
+        font-size: 1.05em;
+    }
+
+    /* ====== Bảng chi tiết ====== */
+    .detail-card {
+        width: 700px;
+        margin: 0 auto;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+    }
+
+    .detail-header {
+        background-color: #f7f7f7;
+        border-bottom: 1px solid #ddd;
+        font-weight: bold;
+        font-size: 18px;
+        text-align: center;
+        padding: 12px;
+        color: #333;
+    }
+
+    .detail-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .detail-table td {
+            padding: 10px 15px;
+            border-bottom: 1px dashed #eee;
+            font-size: 15px;
+        }
+
+        .detail-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .detail-table .label {
+            width: 180px;
+            font-weight: bold;
+            text-align: right;
+            color: #333;
+        }
+
+        .detail-table .value {
+            text-align: left;
+            color: #000;
+        }
+
+        .detail-table img {
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ccc;
+            margin-top: 10px;
+        }
+
+    /* ====== Nút hành động ====== */
+    .form-actions {
+        text-align: center;
+        margin-top: 25px;
+        margin-bottom: 30px;
+    }
+
+    .btn-delete-confirm {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 8px 18px;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 4px;
+        transition: 0.2s;
+    }
+
+        .btn-delete-confirm:hover {
+            background-color: #c82333;
+        }
+
+    .btn-back {
+        background-color: #f2f2f2;
+        color: #333;
+        border: 1px solid #ccc;
+        padding: 8px 15px;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-left: 10px;
+        transition: 0.2s;
+    }
+
+        .btn-back:hover {
+            background-color: #e0e0e0;
+        }
+</style>
+
+<h2>@ViewBag.Title</h2>
+
+<div class="warning">
+    BẠN CÓ CHẮC CHẮN MUỐN XÓA THÔNG TIN GIẢNG VIÊN NÀY KHÔNG?
+</div>
+
+<!-- Thông tin chi tiết -->
+<div class="detail-card">
+    <div class="detail-header">THÔNG TIN CHI TIẾT GIẢNG VIÊN</div>
+    <table class="detail-table">
+        <tr>
+            <td rowspan="7" style="width:140px; text-align:center;">
+                <img src="@imgSrc" width="120" height="120" alt="Ảnh đại diện" />
+            </td>
+            <td class="label">Mã giảng viên:</td>
+            <td class="value">@Html.DisplayFor(m => m.MaGV)</td>
+        </tr>
+        <tr>
+            <td class="label">Họ giảng viên:</td>
+            <td class="value">@Html.DisplayFor(m => m.HoGV)</td>
+        </tr>
+        <tr>
+            <td class="label">Tên giảng viên:</td>
+            <td class="value">@Html.DisplayFor(m => m.TenGV)</td>
+        </tr>
+        <tr>
+            <td class="label">Ngày sinh:</td>
+            <td class="value">
+                @(Model?.NgaySinh != null ? Model.NgaySinh.Value.ToString("dd/MM/yyyy") : "")
+            </td>
+        </tr>
+        <tr>
+            <td class="label">Giới tính:</td>
+            <td class="value">@gtinh</td>
+        </tr>
+        <tr>
+            <td class="label">Email:</td>
+            <td class="value">@Html.DisplayFor(m => m.Email)</td>
+        </tr>
+        <tr>
+            <td class="label">Bộ môn:</td>
+            <td class="value">@Html.DisplayFor(m => m.BoMon.TenBM)</td>
+        </tr>
+    </table>
+</div>
+
+<!-- Hành động -->
+@using (Html.BeginForm("Delete", controllerName, new { id = Model.MaGV }, FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-actions">
+        <input type="submit" value="XÓA" class="btn-delete-confirm" />
+        <a href="@Url.Action("Index", controllerName)" class="btn-back">Quay lại danh sách</a>
+    </div>
+}

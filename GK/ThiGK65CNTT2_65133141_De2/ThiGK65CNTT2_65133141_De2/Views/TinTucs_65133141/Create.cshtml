@@ -1,0 +1,148 @@
+﻿@model ThiGK65CNTT2_65133141_De2.Models.TinTuc
+
+@{
+    ViewBag.Title = "THÊM TIN TỨC MỚI";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    h3 {
+        color: #000;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+        .form-group label {
+            width: 180px; /* Căn chỉnh nhãn */
+            font-weight: bold;
+            text-align: right;
+            margin-right: 10px;
+            /* Reset CSS Bootstrap */
+            padding-top: 0 !important;
+            margin-bottom: 0 !important;
+        }
+
+    /* Đảm bảo các input/select/file input thẳng hàng */
+    .form-control,
+    input[type="file"],
+    .input-wrapper,
+    .checkbox {
+        margin-left: 40px;
+        /* Thêm flex: 1 để input chiếm phần còn lại nếu cần */
+    }
+
+    /* Input/Select thường */
+    .form-control {
+        flex: 1; /* Cho phép input giãn ra */
+        max-width: 300px; /* Giới hạn chiều rộng input để đẹp hơn */
+    }
+
+    /* Vị trí cho Radio Button Giới tính */
+    .checkbox {
+        margin-right: 20px;
+    }
+
+    /* Nút Thêm/Tạo */
+    .btn-default {
+        margin-top: 10px;
+        margin-left: 230px; /* Căn chỉnh để nằm dưới input */
+        border: 1px solid #000;
+        /* Reset CSS Bootstrap */
+        width: auto !important;
+        padding: 5px 15px;
+    }
+
+    .back {
+        margin-left: 230px;
+    }
+</style>
+
+<h3>THÔNG TIN TIN TỨC</h3>
+@using (Html.BeginForm("Create", "TinTucs_65133141", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @* 1. Mã TT *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.MaTT, "Mã TT")
+            @Html.EditorFor(model => model.MaTT, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.MaTT, "", new { @class = "text-danger" })
+        </div>
+
+        @* 2. Tiêu đề *@
+    <div class="form-group">
+        @Html.LabelFor(model => model.TieuDe, "Tiêu đề")
+        @Html.TextAreaFor(model => model.TieuDe, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.TieuDe, "", new { @class = "text-danger" })
+    </div>
+
+        @* 3. Ngôn ngữ (BIT: True/False) *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.NgonNgu, "Ngôn ngữ")
+            <div class="checkbox">
+                @* Hiển thị Radio Button cho Ngôn ngữ (Sử dụng Model.NgonNgu: True = Việt, False = Anh) *@
+                Tiếng Việt @Html.RadioButtonFor(model => model.NgonNgu, "True", new { @checked = "checked" }) &nbsp;
+                Tiếng Anh @Html.RadioButtonFor(model => model.NgonNgu, "False")
+            </div>
+            @Html.ValidationMessageFor(model => model.NgonNgu, "", new { @class = "text-danger" })
+        </div>
+
+        @* 4. Người đăng *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.NguoiDang, "Người đăng")
+            @Html.EditorFor(model => model.NguoiDang, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.NguoiDang, "", new { @class = "text-danger" })
+        </div>
+
+        @* 5. Ngày đăng (Kiểu DATE, dùng TextBoxFor với type="date") *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.NgayDang, "Ngày đăng")
+            @Html.TextBoxFor(model => model.NgayDang, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+            @Html.ValidationMessageFor(model => model.NgayDang, "", new { @class = "text-danger" })
+        </div>
+
+        @* 6. Ảnh đại diện (Input File) *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.AnhDaiDien, "Ảnh đại diện")
+            @* SỬ DỤNG input[type="file"] TRỰC TIẾP để căn chỉnh lề *@
+            <input type="file" name="Avatar" id="Avatar" accept="image/*" />
+
+            @Html.ValidationMessageFor(model => model.AnhDaiDien, "", new { @class = "text-danger" })
+        </div>
+
+        @* 7. Loại TT (Dropdown List) *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.MaLTT, "Loại TT")
+            @Html.DropDownList("MaLTT", (SelectList)ViewBag.MaLTT, "Chọn Loại Tin Tức", new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.MaLTT, "", new { @class = "text-danger" })
+        </div>
+
+        @* 8. Ghi chú *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.GhiChu, "Ghi chú")
+            @Html.TextAreaFor(model => model.GhiChu, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.GhiChu, "", new { @class = "text-danger" })
+        </div>
+
+
+        @* Nút Thêm *@
+        <div class="form-group">
+            <input type="submit" value="Thêm" class="btn btn-default" />
+        </div>
+    </div>
+}
+
+<div class="back">
+    @Html.ActionLink("Quay lại", "Index")
+</div>
+

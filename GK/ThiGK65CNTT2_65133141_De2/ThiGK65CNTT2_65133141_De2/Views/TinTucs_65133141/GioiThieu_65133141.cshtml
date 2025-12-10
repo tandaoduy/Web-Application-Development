@@ -1,0 +1,108 @@
+﻿
+@{
+    ViewBag.Title = "GioiThieu_65133141";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    // Dữ liệu giả định (thay thế bằng Model nếu có)
+    ViewBag.MaSV = "65133141";
+    ViewBag.HoTen = "Đào Duy Tấn";
+    ViewBag.NgayThi = "31/10/2025";
+    ViewBag.HocPhan = "Phát triển ứng dụng web";
+}
+<style>
+    
+    .student-info-box {
+        width: 450px; /* Định chiều rộng khối */
+        padding: 15px;
+        margin: 20px auto; /* Thêm căn giữa nếu cần */
+    }
+
+    .info-header {
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 15px;
+        /* Giữ nguyên border-bottom và padding-bottom nếu muốn có đường kẻ dưới tiêu đề */
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 8px;
+        text-transform: uppercase;
+        font-size: 16px;
+    }
+
+    .info-detail {
+        display: flex;
+        gap: 20px;
+        /* align-items: flex-start; */ /* Loại bỏ để căn chỉnh dựa trên padding/margin */
+        margin-top: 10px;
+    }
+
+        .info-detail img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #999; /* Màu nền xám đậm cho ảnh placeholder */
+            object-fit: cover;
+            /* Ảnh trong mẫu có vẻ không có border */
+            /* border: 1px solid #999; */
+            /* Căn chỉnh ảnh lên phía trên (nếu cần) */
+            /* margin-top: -5px; */
+        }
+
+    .info-text {
+        flex-grow: 1;
+        line-height: 1.5; /* Khoảng cách dòng vừa phải */
+        padding-top: 5px; /* Điều chỉnh vị trí text để ngang hàng với ảnh */
+        font-size: 15px;
+    }
+
+        .info-text div {
+            /* Sử dụng margin-bottom để tạo khoảng cách giữa các dòng thông tin */
+            margin-bottom: 3px;
+        }
+
+        .info-text span {
+            font-weight: normal; /* Nhãn (Mã số SV:, Họ và tên:) là font thường */
+            display: inline-block;
+            width: 80px; /* Giảm width để sát hơn */
+            margin-right: 5px;
+        }
+
+    /* Đảm bảo giá trị hiển thị (Mã số SV dự thi, Họ tên sinh viên dự thi) có font italic */
+    .value-placeholder {
+        font-style: italic;
+    }
+
+    .back-link {
+        margin-top: 20px;
+        font-size: 14px;
+        font-style: italic;
+    }
+</style>
+
+<div class="student-info-box">
+    <div class="info-header">
+        THÔNG TIN SINH VIÊN DỰ THI
+    </div>
+
+    <div class="info-detail">
+        <img src="~/Content/Images/placeholder-avatar.png" alt="Avatar" />
+
+        <div class="info-text">
+            <div>
+                <span>Mã số SV:</span> @ViewBag.MaSV
+            </div>
+            <div>
+                <span>Họ và tên:</span> @ViewBag.HoTen
+            </div>
+            <div>
+                <span>Ngày thi:</span> @ViewBag.NgayThi
+            </div>
+            <div>
+                <span>Học phần:</span> @ViewBag.HocPhan
+            </div>
+        </div>
+    </div>
+
+    <div class="back-link">
+        @Html.ActionLink("Về trang Tìm kiếm", "TimKiem_65133141", "CongNhans_65133141")
+    </div>
+</div>
+

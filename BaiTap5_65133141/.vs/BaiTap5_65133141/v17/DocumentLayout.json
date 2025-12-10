@@ -1,0 +1,220 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|d:\\ntu\\cntt\\code\\web-application-development\\baitap5_65133141\\baitap5_65133141\\views\\baitap5_65133141\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\views\\baitap5_65133141\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\baitap5_65133141\\controllers\\bai5_65133141controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\controllers\\bai5_65133141controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\baitap5_65133141\\views\\baitap5_65133141\\sendmail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\views\\baitap5_65133141\\sendmail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\baitap5_65133141\\views\\baitap5_65133141\\registeremp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\views\\baitap5_65133141\\registeremp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\baitap5_65133141\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\baitap5_65133141\\views\\baitap5_65133141\\confirm.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\views\\baitap5_65133141\\confirm.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\baitap5_65133141\\views\\baitap5_65133141\\changebanner.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\views\\baitap5_65133141\\changebanner.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\baitap5_65133141\\models\\mailinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\models\\mailinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\baitap5_65133141\\models\\empmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\models\\empmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\baitap5_65133141\\banner.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\banner.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\baitap5_65133141\\content\\styleadmin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\content\\styleadmin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\baitap5_65133141\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A051197C-1DA4-4638-97BB-E14D33BBA006}|BaiTap5_65133141\\BaiTap5_65133141.csproj|solutionrelative:baitap5_65133141\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\BaiTap5_65133141\\Index.cshtml",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\Views\\BaiTap5_65133141\\Index.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\BaiTap5_65133141\\Index.cshtml",
+              "RelativeToolTip": "BaiTap5_65133141\\Views\\BaiTap5_65133141\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T02:55:31.651Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ChangeBanner.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\BaiTap5_65133141\\ChangeBanner.cshtml",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\Views\\BaiTap5_65133141\\ChangeBanner.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\BaiTap5_65133141\\ChangeBanner.cshtml",
+              "RelativeToolTip": "BaiTap5_65133141\\Views\\BaiTap5_65133141\\ChangeBanner.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T02:54:44.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SendMail.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\BaiTap5_65133141\\SendMail.cshtml",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\Views\\BaiTap5_65133141\\SendMail.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\BaiTap5_65133141\\SendMail.cshtml",
+              "RelativeToolTip": "BaiTap5_65133141\\Views\\BaiTap5_65133141\\SendMail.cshtml",
+              "ViewState": "AgIAACwAAAAAAAAAAAAAABIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T02:53:43.046Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RegisterEmp.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\BaiTap5_65133141\\RegisterEmp.cshtml",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\Views\\BaiTap5_65133141\\RegisterEmp.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\BaiTap5_65133141\\RegisterEmp.cshtml",
+              "RelativeToolTip": "BaiTap5_65133141\\Views\\BaiTap5_65133141\\RegisterEmp.cshtml",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAAADsAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T02:52:36.84Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MailInfo.cs",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Models\\MailInfo.cs",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\Models\\MailInfo.cs",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Models\\MailInfo.cs",
+              "RelativeToolTip": "BaiTap5_65133141\\Models\\MailInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-10T02:51:21.203Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_LayoutAdmin.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeToolTip": "BaiTap5_65133141\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-03T06:56:24.657Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Bai5_65133141Controller.cs",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Controllers\\Bai5_65133141Controller.cs",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\Controllers\\Bai5_65133141Controller.cs",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Controllers\\Bai5_65133141Controller.cs",
+              "RelativeToolTip": "BaiTap5_65133141\\Controllers\\Bai5_65133141Controller.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAwwEwAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-03T06:55:08.885Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Confirm.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\BaiTap5_65133141\\Confirm.cshtml",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\Views\\BaiTap5_65133141\\Confirm.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\BaiTap5_65133141\\Confirm.cshtml",
+              "RelativeToolTip": "BaiTap5_65133141\\Views\\BaiTap5_65133141\\Confirm.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFIAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T02:56:08.691Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "EmpModel.cs",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Models\\EmpModel.cs",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\Models\\EmpModel.cs",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Models\\EmpModel.cs",
+              "RelativeToolTip": "BaiTap5_65133141\\Models\\EmpModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-10T02:49:41.065Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "banner.txt",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\banner.txt",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\banner.txt",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\banner.txt",
+              "RelativeToolTip": "BaiTap5_65133141\\banner.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-10-03T07:03:36.272Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "StyleAdmin.css",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Content\\StyleAdmin.css",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\Content\\StyleAdmin.css",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Content\\StyleAdmin.css",
+              "RelativeToolTip": "BaiTap5_65133141\\Content\\StyleAdmin.css",
+              "ViewState": "AgIAADYAAAAAAAAAAAAqwEsAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-03T06:53:08.57Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "BaiTap5_65133141\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\NTU\\CNTT\\CODE\\Web-Application-Development\\BaiTap5_65133141\\BaiTap5_65133141\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "BaiTap5_65133141\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAA4AAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-03T06:51:40.28Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

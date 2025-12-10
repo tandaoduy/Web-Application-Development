@@ -1,0 +1,37 @@
+﻿@model BaiTap6_65133141.Models.PhongBan
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<style>
+    .dl-horizontal {
+        margin-left: 10%;
+        display: flex;
+        gap: 10px;
+    }
+
+    .active {
+        margin-left: 10%;
+    }
+</style>
+<h2>Details</h2>
+
+<div>
+    <h4>PhongBan</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.TenPB)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TenPB)
+        </dd>
+
+    </dl>
+</div>
+<p class="active">
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MaPB }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

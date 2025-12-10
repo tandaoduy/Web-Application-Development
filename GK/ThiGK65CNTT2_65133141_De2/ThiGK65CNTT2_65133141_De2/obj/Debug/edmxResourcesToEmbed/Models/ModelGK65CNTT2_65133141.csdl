@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Thi_65133141_De2Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="LoaiTinTuc">
+    <Key>
+      <PropertyRef Name="MaLTT" />
+    </Key>
+    <Property Name="MaLTT" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TenLTT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="TinTucs" Relationship="Self.FK__TinTuc__MaLTT__398D8EEE" FromRole="LoaiTinTuc" ToRole="TinTuc" />
+  </EntityType>
+  <EntityType Name="TinTuc">
+    <Key>
+      <PropertyRef Name="MaTT" />
+    </Key>
+    <Property Name="MaTT" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TieuDe" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="NgonNgu" Type="Boolean" Nullable="false" />
+    <Property Name="NguoiDang" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="NgayDang" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="AnhDaiDien" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="MaLTT" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="GhiChu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="LoaiTinTuc" Relationship="Self.FK__TinTuc__MaLTT__398D8EEE" FromRole="TinTuc" ToRole="LoaiTinTuc" />
+  </EntityType>
+  <Association Name="FK__TinTuc__MaLTT__398D8EEE">
+    <End Role="LoaiTinTuc" Type="Self.LoaiTinTuc" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="TinTuc" Type="Self.TinTuc" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LoaiTinTuc">
+        <PropertyRef Name="MaLTT" />
+      </Principal>
+      <Dependent Role="TinTuc">
+        <PropertyRef Name="MaLTT" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Thi_65133141_De2Entities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="LoaiTinTucs" EntityType="Self.LoaiTinTuc" />
+    <EntitySet Name="TinTucs" EntityType="Self.TinTuc" />
+    <AssociationSet Name="FK__TinTuc__MaLTT__398D8EEE" Association="Self.FK__TinTuc__MaLTT__398D8EEE">
+      <End Role="LoaiTinTuc" EntitySet="LoaiTinTucs" />
+      <End Role="TinTuc" EntitySet="TinTucs" />
+    </AssociationSet>
+    <FunctionImport Name="TinTuc_TimKiem" ReturnType="Collection(Thi_65133141_De2Model.TinTuc_TimKiem_Result)">
+      <Parameter Name="MaTT" Mode="In" Type="String" />
+      <Parameter Name="TieuDe" Mode="In" Type="String" />
+      <Parameter Name="NgonNgu" Mode="In" Type="Boolean" />
+      <Parameter Name="NguoiDang" Mode="In" Type="String" />
+      <Parameter Name="MaLTT" Mode="In" Type="String" />
+    </FunctionImport>
+  </EntityContainer>
+  <ComplexType Name="TinTuc_TimKiem_Result">
+    <Property Type="String" Name="MaTT" Nullable="false" MaxLength="10" />
+    <Property Type="String" Name="TieuDe" Nullable="false" MaxLength="200" />
+    <Property Type="String" Name="NgonNgu" Nullable="false" MaxLength="10" />
+    <Property Type="String" Name="NguoiDang" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="NgayDang" Nullable="true" MaxLength="4000" />
+    <Property Type="String" Name="AnhDaiDien" Nullable="true" MaxLength="255" />
+    <Property Type="String" Name="TenLTT" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="GhiChu" Nullable="true" MaxLength="255" />
+  </ComplexType>
+</Schema>

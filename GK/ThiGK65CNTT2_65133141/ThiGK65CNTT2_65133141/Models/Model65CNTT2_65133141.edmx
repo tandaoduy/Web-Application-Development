@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ThiGK65CNTT2_65133141Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CongNhan">
+          <Key>
+            <PropertyRef Name="MaCN" />
+          </Key>
+          <Property Name="MaCN" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="HoCN" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TenCN" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AnhDaiDien" Type="nvarchar" MaxLength="255" />
+          <Property Name="NgaySinh" Type="date" />
+          <Property Name="GioiTinh" Type="bit" />
+          <Property Name="SoDT" Type="nvarchar" MaxLength="15" />
+          <Property Name="DiaChi" Type="nvarchar" MaxLength="100" />
+          <Property Name="MaTo" Type="nvarchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ToQuanLy">
+          <Key>
+            <PropertyRef Name="MaTo" />
+          </Key>
+          <Property Name="MaTo" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenTo" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__CongNhan__MaTo__3A81B327">
+          <End Role="ToQuanLy" Type="Self.ToQuanLy" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CongNhan" Type="Self.CongNhan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ToQuanLy">
+              <PropertyRef Name="MaTo" />
+            </Principal>
+            <Dependent Role="CongNhan">
+              <PropertyRef Name="MaTo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="CongNhan_TimKiem" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MaCN" Type="nvarchar" Mode="In" />
+          <Parameter Name="HoTen" Type="nvarchar" Mode="In" />
+          <Parameter Name="GioiTinh" Type="bit" Mode="In" />
+          <Parameter Name="DiaChi" Type="nvarchar" Mode="In" />
+          <Parameter Name="MaTo" Type="nvarchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="ThiGK65CNTT2_65133141ModelStoreContainer">
+          <EntitySet Name="CongNhan" EntityType="Self.CongNhan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ToQuanLy" EntityType="Self.ToQuanLy" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__CongNhan__MaTo__3A81B327" Association="Self.FK__CongNhan__MaTo__3A81B327">
+            <End Role="ToQuanLy" EntitySet="ToQuanLy" />
+            <End Role="CongNhan" EntitySet="CongNhan" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ThiGK65CNTT2_65133141Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CongNhan">
+          <Key>
+            <PropertyRef Name="MaCN" />
+          </Key>
+          <Property Name="MaCN" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="HoCN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TenCN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AnhDaiDien" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+          <Property Name="GioiTinh" Type="Boolean" />
+          <Property Name="SoDT" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="DiaChi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MaTo" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="ToQuanLy" Relationship="Self.FK__CongNhan__MaTo__3A81B327" FromRole="CongNhan" ToRole="ToQuanLy" />
+        </EntityType>
+        <EntityType Name="ToQuanLy">
+          <Key>
+            <PropertyRef Name="MaTo" />
+          </Key>
+          <Property Name="MaTo" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TenTo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="CongNhans" Relationship="Self.FK__CongNhan__MaTo__3A81B327" FromRole="ToQuanLy" ToRole="CongNhan" />
+        </EntityType>
+        <Association Name="FK__CongNhan__MaTo__3A81B327">
+          <End Role="ToQuanLy" Type="Self.ToQuanLy" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CongNhan" Type="Self.CongNhan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ToQuanLy">
+              <PropertyRef Name="MaTo" />
+            </Principal>
+            <Dependent Role="CongNhan">
+              <PropertyRef Name="MaTo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ThiGK65CNTT2_65133141Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CongNhans" EntityType="Self.CongNhan" />
+          <EntitySet Name="ToQuanLies" EntityType="Self.ToQuanLy" />
+          <AssociationSet Name="FK__CongNhan__MaTo__3A81B327" Association="Self.FK__CongNhan__MaTo__3A81B327">
+            <End Role="ToQuanLy" EntitySet="ToQuanLies" />
+            <End Role="CongNhan" EntitySet="CongNhans" />
+          </AssociationSet>
+          <FunctionImport Name="CongNhan_TimKiem" ReturnType="Collection(ThiGK65CNTT2_65133141Model.CongNhan_TimKiem_Result)">
+            <Parameter Name="MaCN" Mode="In" Type="String" />
+            <Parameter Name="HoTen" Mode="In" Type="String" />
+            <Parameter Name="GioiTinh" Mode="In" Type="Boolean" />
+            <Parameter Name="DiaChi" Mode="In" Type="String" />
+            <Parameter Name="MaTo" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="CongNhan_TimKiem_Result">
+          <Property Type="String" Name="MaCN" Nullable="false" MaxLength="10" />
+          <Property Type="String" Name="HoCN" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="TenCN" Nullable="false" MaxLength="50" />
+          <Property Type="DateTime" Name="NgaySinh" Nullable="true" />
+          <Property Type="String" Name="GioiTinh" Nullable="false" MaxLength="3" />
+          <Property Type="String" Name="SoDT" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="DiaChi" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="AnhDaiDien" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="MaTo" Nullable="false" MaxLength="10" />
+          <Property Type="String" Name="TenTo" Nullable="false" MaxLength="100" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ThiGK65CNTT2_65133141ModelStoreContainer" CdmEntityContainer="ThiGK65CNTT2_65133141Entities">
+          <EntitySetMapping Name="CongNhans">
+            <EntityTypeMapping TypeName="ThiGK65CNTT2_65133141Model.CongNhan">
+              <MappingFragment StoreEntitySet="CongNhan">
+                <ScalarProperty Name="MaCN" ColumnName="MaCN" />
+                <ScalarProperty Name="HoCN" ColumnName="HoCN" />
+                <ScalarProperty Name="TenCN" ColumnName="TenCN" />
+                <ScalarProperty Name="AnhDaiDien" ColumnName="AnhDaiDien" />
+                <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+                <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+                <ScalarProperty Name="SoDT" ColumnName="SoDT" />
+                <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+                <ScalarProperty Name="MaTo" ColumnName="MaTo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ToQuanLies">
+            <EntityTypeMapping TypeName="ThiGK65CNTT2_65133141Model.ToQuanLy">
+              <MappingFragment StoreEntitySet="ToQuanLy">
+                <ScalarProperty Name="MaTo" ColumnName="MaTo" />
+                <ScalarProperty Name="TenTo" ColumnName="TenTo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="CongNhan_TimKiem" FunctionName="ThiGK65CNTT2_65133141Model.Store.CongNhan_TimKiem">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ThiGK65CNTT2_65133141Model.CongNhan_TimKiem_Result">
+                <ScalarProperty Name="MaCN" ColumnName="MaCN" />
+                <ScalarProperty Name="HoCN" ColumnName="HoCN" />
+                <ScalarProperty Name="TenCN" ColumnName="TenCN" />
+                <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+                <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+                <ScalarProperty Name="SoDT" ColumnName="SoDT" />
+                <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+                <ScalarProperty Name="AnhDaiDien" ColumnName="AnhDaiDien" />
+                <ScalarProperty Name="MaTo" ColumnName="MaTo" />
+                <ScalarProperty Name="TenTo" ColumnName="TenTo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Thi_65133141_De2Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="LoaiTinTuc">
+          <Key>
+            <PropertyRef Name="MaLTT" />
+          </Key>
+          <Property Name="MaLTT" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenLTT" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TinTuc">
+          <Key>
+            <PropertyRef Name="MaTT" />
+          </Key>
+          <Property Name="MaTT" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="TieuDe" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="NgonNgu" Type="bit" Nullable="false" />
+          <Property Name="NguoiDang" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="NgayDang" Type="date" Nullable="false" />
+          <Property Name="AnhDaiDien" Type="nvarchar" MaxLength="255" />
+          <Property Name="MaLTT" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="GhiChu" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <Association Name="FK__TinTuc__MaLTT__398D8EEE">
+          <End Role="LoaiTinTuc" Type="Self.LoaiTinTuc" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TinTuc" Type="Self.TinTuc" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiTinTuc">
+              <PropertyRef Name="MaLTT" />
+            </Principal>
+            <Dependent Role="TinTuc">
+              <PropertyRef Name="MaLTT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="TinTuc_TimKiem" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MaTT" Type="nvarchar" Mode="In" />
+          <Parameter Name="TieuDe" Type="nvarchar" Mode="In" />
+          <Parameter Name="NgonNgu" Type="bit" Mode="In" />
+          <Parameter Name="NguoiDang" Type="nvarchar" Mode="In" />
+          <Parameter Name="MaLTT" Type="nvarchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="Thi_65133141_De2ModelStoreContainer">
+          <EntitySet Name="LoaiTinTuc" EntityType="Self.LoaiTinTuc" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TinTuc" EntityType="Self.TinTuc" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__TinTuc__MaLTT__398D8EEE" Association="Self.FK__TinTuc__MaLTT__398D8EEE">
+            <End Role="LoaiTinTuc" EntitySet="LoaiTinTuc" />
+            <End Role="TinTuc" EntitySet="TinTuc" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Thi_65133141_De2Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="LoaiTinTuc">
+          <Key>
+            <PropertyRef Name="MaLTT" />
+          </Key>
+          <Property Name="MaLTT" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TenLTT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="TinTucs" Relationship="Self.FK__TinTuc__MaLTT__398D8EEE" FromRole="LoaiTinTuc" ToRole="TinTuc" />
+        </EntityType>
+        <EntityType Name="TinTuc">
+          <Key>
+            <PropertyRef Name="MaTT" />
+          </Key>
+          <Property Name="MaTT" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TieuDe" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NgonNgu" Type="Boolean" Nullable="false" />
+          <Property Name="NguoiDang" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NgayDang" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="AnhDaiDien" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="MaLTT" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GhiChu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="LoaiTinTuc" Relationship="Self.FK__TinTuc__MaLTT__398D8EEE" FromRole="TinTuc" ToRole="LoaiTinTuc" />
+        </EntityType>
+        <Association Name="FK__TinTuc__MaLTT__398D8EEE">
+          <End Role="LoaiTinTuc" Type="Self.LoaiTinTuc" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TinTuc" Type="Self.TinTuc" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiTinTuc">
+              <PropertyRef Name="MaLTT" />
+            </Principal>
+            <Dependent Role="TinTuc">
+              <PropertyRef Name="MaLTT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Thi_65133141_De2Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="LoaiTinTucs" EntityType="Self.LoaiTinTuc" />
+          <EntitySet Name="TinTucs" EntityType="Self.TinTuc" />
+          <AssociationSet Name="FK__TinTuc__MaLTT__398D8EEE" Association="Self.FK__TinTuc__MaLTT__398D8EEE">
+            <End Role="LoaiTinTuc" EntitySet="LoaiTinTucs" />
+            <End Role="TinTuc" EntitySet="TinTucs" />
+          </AssociationSet>
+          <FunctionImport Name="TinTuc_TimKiem" ReturnType="Collection(Thi_65133141_De2Model.TinTuc_TimKiem_Result)">
+            <Parameter Name="MaTT" Mode="In" Type="String" />
+            <Parameter Name="TieuDe" Mode="In" Type="String" />
+            <Parameter Name="NgonNgu" Mode="In" Type="Boolean" />
+            <Parameter Name="NguoiDang" Mode="In" Type="String" />
+            <Parameter Name="MaLTT" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="TinTuc_TimKiem_Result">
+          <Property Type="String" Name="MaTT" Nullable="false" MaxLength="10" />
+          <Property Type="String" Name="TieuDe" Nullable="false" MaxLength="200" />
+          <Property Type="String" Name="NgonNgu" Nullable="false" MaxLength="10" />
+          <Property Type="String" Name="NguoiDang" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="NgayDang" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="AnhDaiDien" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="TenLTT" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="GhiChu" Nullable="true" MaxLength="255" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Thi_65133141_De2ModelStoreContainer" CdmEntityContainer="Thi_65133141_De2Entities">
+          <EntitySetMapping Name="LoaiTinTucs">
+            <EntityTypeMapping TypeName="Thi_65133141_De2Model.LoaiTinTuc">
+              <MappingFragment StoreEntitySet="LoaiTinTuc">
+                <ScalarProperty Name="MaLTT" ColumnName="MaLTT" />
+                <ScalarProperty Name="TenLTT" ColumnName="TenLTT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TinTucs">
+            <EntityTypeMapping TypeName="Thi_65133141_De2Model.TinTuc">
+              <MappingFragment StoreEntitySet="TinTuc">
+                <ScalarProperty Name="MaTT" ColumnName="MaTT" />
+                <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
+                <ScalarProperty Name="NgonNgu" ColumnName="NgonNgu" />
+                <ScalarProperty Name="NguoiDang" ColumnName="NguoiDang" />
+                <ScalarProperty Name="NgayDang" ColumnName="NgayDang" />
+                <ScalarProperty Name="AnhDaiDien" ColumnName="AnhDaiDien" />
+                <ScalarProperty Name="MaLTT" ColumnName="MaLTT" />
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="TinTuc_TimKiem" FunctionName="Thi_65133141_De2Model.Store.TinTuc_TimKiem">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Thi_65133141_De2Model.TinTuc_TimKiem_Result">
+                <ScalarProperty Name="MaTT" ColumnName="MaTT" />
+                <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
+                <ScalarProperty Name="NgonNgu" ColumnName="NgonNgu" />
+                <ScalarProperty Name="NguoiDang" ColumnName="NguoiDang" />
+                <ScalarProperty Name="NgayDang" ColumnName="NgayDang" />
+                <ScalarProperty Name="AnhDaiDien" ColumnName="AnhDaiDien" />
+                <ScalarProperty Name="TenLTT" ColumnName="TenLTT" />
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

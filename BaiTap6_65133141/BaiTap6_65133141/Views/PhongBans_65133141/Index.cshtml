@@ -1,0 +1,45 @@
+﻿@model IEnumerable<BaiTap6_65133141.Models.PhongBan>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    int i = 0;
+}
+
+<h2 class="text-center my-3">DANH SÁCH PHÒNG BAN</h2>
+
+<p>
+    @Html.ActionLink("Thêm mới", "Create", null, new { @class = "btn btn-success mb-3" })
+</p>
+
+<table class="table table-bordered table-striped text-center align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>STT</th>
+            <th>Mã phòng ban</th>
+            <th>Tên phòng ban</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            i++;
+            <tr>
+                <td>@i</td>
+                <td>@Html.DisplayFor(modelItem => item.MaPB)</td>
+                <td>@Html.DisplayFor(modelItem => item.TenPB)</td>
+                <td>
+                    @Html.ActionLink("Sửa", "Edit", new { id = item.MaPB }, new { @class = "btn btn-warning btn-sm" })
+                    @Html.ActionLink("Xem chi tiết", "Details", new { id = item.MaPB }, new { @class = "btn btn-info btn-sm mx-1" })
+                    @Html.ActionLink("Xóa", "Delete", new { id = item.MaPB }, new { @class = "btn btn-danger btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    @Html.ActionLink("← Quay lại trang chủ", "Index", "Home", null, new { @class = "btn btn-secondary mt-3" })
+</div>
+

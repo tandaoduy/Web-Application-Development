@@ -1,0 +1,223 @@
+﻿@model IEnumerable<ThiGK65CNTT2_65133141.Models.CongNhan>
+
+@{
+    ViewBag.Title = "Tìm kiếm công nhân";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var grid = new WebGrid(Model, canPage: true, defaultSort: "TenCN", rowsPerPage: 2);
+}
+
+<style>
+
+    /* Bắt đầu khối CSS từ Index.cshtml */
+        h2 {
+                text-align: center;
+                color: #000;
+                margin-top: 10px;
+                margin-bottom: 20px;
+
+    }
+
+        .grid-footer {
+                color: #000;
+                font: 17px Calibri;
+                text-align: center;
+                font-weight: bold;
+
+    }
+
+            .grid-footer a {
+                    background-color: #ffffff;
+                    color: blue;
+                    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+                    padding: 1px 10px 2px 10px;
+
+    }
+
+                .grid-footer a:hover {
+                        color: #FFAD33;
+
+    }
+
+        .alternatingRowStyle {
+                background-color: aliceblue;
+
+    }
+
+        .table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 10px;
+
+    }
+
+            .table th {
+                    background-color: #f2f2f2; /* bỏ màu xanh, đổi thành xám nhạt */
+                    color: #000;
+                    text-align: center;
+                    padding: 8px;
+                    border-bottom: 1px solid #ccc;
+                    font-weight: bold;
+
+    }
+
+
+    /* Bắt link trong thead (WebGrid mặc định tạo <a> để sort) */
+            .table thead a {
+                    color: #000 !important;
+                    font-weight: bold !important;
+                    text-decoration: none !important;
+                    pointer-events: none; /* vô hiệu hoá click */
+                    cursor: default;
+
+    }
+
+            .table td {
+                    text-align: center;
+                    padding: 6px;
+                    border-bottom: 1px solid #ccc;
+
+    }
+
+        .btn-detail {
+                color: #007bff;
+                text-decoration: none;
+                font-weight: bold;
+
+    }
+
+            .btn-detail:hover {
+                    text-decoration: underline;
+                    color: #0056b3;
+
+    }
+
+
+    /* Kết thúc khối CSS từ Index.cshtml */
+
+    /* CSS cho Form tìm kiếm (đã có sẵn) */
+        .search-panel {
+                width: 720px;
+                margin: 12px auto;
+                padding: 6px 10px;
+
+    }
+
+        .row {
+                display: flex;
+                align-items: center;
+                margin-bottom: 6px;
+
+    }
+
+            .row label {
+                    width: 110px;
+                    font-weight: bold;
+
+    }
+
+            .row .field {
+                    flex: 1;
+
+    }
+
+        .buttons {
+                display: flex;
+                gap: 8px;
+                margin-left: 110px;
+                margin-top: 6px;
+
+    }
+
+        .btn {
+                display: inline-block;
+                width: 120px;
+                background: blue;
+                color: #fff;
+                border: 0;
+                padding: 8px 10px;
+                cursor: pointer;
+
+    }
+
+        .input-text {
+                width: 100%;
+                padding: 6px;
+                box-sizing: border-box;
+
+    }
+</style>
+
+<div class="search-panel">
+
+    @using (Html.BeginForm("TimKiemCN_65133141", "CongNhans_65133141", FormMethod.Get))
+    {
+        <div class="row">
+            <label for="hoTen">Họ và tên</label>
+            <div class="field">
+                @Html.TextBox("hoTen", ViewBag.hoTen as string ?? "", new { @class = "input-text", placeholder = "Nhập họ hoặc tên" })
+            </div>
+        </div>
+
+        <div class="row">
+            <label for="maTo">Tổ quản lý</label>
+            <div class="field">
+                @{
+                    var maToItems = ViewBag.MaTo as IEnumerable<System.Web.Mvc.SelectListItem> ?? new List<System.Web.Mvc.SelectListItem>();
+                }
+                @Html.DropDownList("maTo", maToItems, "Tất cả", new { @class = "input-text" })
+            </div>
+        </div>
+
+        <div class="buttons">
+            <input type="submit" value="Tìm kiếm" class="btn" />
+            <input type="button" value="Nhập mới" class="btn" onclick="location.href='@Url.Action("TimKiemCN_65133141","CongNhans_65133141")'" />
+        </div>
+    }
+</div>
+
+<div id="gridContent" style="width:95%;margin:12px auto;">
+    <h2 style="text-align:center;">DANH SÁCH CÔNG NHÂN HIỆN CÓ</h2>
+
+    @grid.GetHtml(
+     tableStyle: "table table-bordered table-hover",
+     footerStyle: "grid-footer",
+     fillEmptyRows: true,
+     mode: WebGridPagerModes.Numeric,
+     alternatingRowStyle: "alternatingRowStyle",
+     columns: new[]
+     {
+         grid.Column("STT", format: item => item.WebGrid.Rows.IndexOf(item) + 1 + (grid.PageIndex * grid.RowsPerPage)),
+         grid.Column("MaCN", "Mã CN"),
+         grid.Column("HoCN", "Họ công nhân"),
+         grid.Column("TenCN", "Tên công nhân"),
+
+         // PHẦN ẢNH ĐẠI DIỆN ĐÃ CHỈNH SỬA ĐỂ GIỐNG HỆT INDEX
+         grid.Column("AnhDaiDien", "Ảnh đại diện", format: @<text>
+    @{
+                 // Hỗ trợ 2 dạng: item.AnhDaiDien là đường dẫn ("/Content/Images/abc.jpg") hoặc chỉ tên file ("abc.jpg")
+                 var imgSrc = string.IsNullOrEmpty(item.AnhDaiDien)
+                     ? Url.Content("~/Content/Images/no-avatar.png")
+                     : (item.AnhDaiDien.StartsWith("~") || item.AnhDaiDien.StartsWith("/")
+                         ? Url.Content(item.AnhDaiDien)
+                         : Url.Content("~/Content/Images/" + item.AnhDaiDien));
+    }
+    <div style="display:flex;justify-content:center;">
+        <img src="@imgSrc"
+             alt="Ảnh đại diện"
+             style="width:70px;height:70px;border-radius:50%;object-fit:cover;
+                             border:2px solid #ccc;box-shadow:0 2px 4px rgba(0,0,0,0.2);" />
+    </div>
+        </text>),
+ // KẾT THÚC PHẦN ẢNH ĐẠI DIỆN
+
+ grid.Column("NgaySinh", "Ngày sinh", format: @<text>@string.Format("{0:dd/MM/yyyy}", item.NgaySinh)</text>),
+grid.Column("SoDT", "Số điện thoại"),
+grid.Column("DiaChi", "Địa chỉ"),
+grid.Column("ToQuanLy.TenTo", "Tổ quản lý"),
+
+grid.Column("", format: @<text>
+    <a href="@Url.Action("Details", "CongNhans_65133141", new { id = item.MaCN })" class="btn-detail">Xem chi tiết</a>
+</text>)
+}
+)
+</div>

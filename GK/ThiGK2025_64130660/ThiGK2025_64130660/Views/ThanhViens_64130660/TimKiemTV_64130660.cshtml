@@ -1,0 +1,243 @@
+﻿@model IEnumerable<ThiGK2025_64130660.Models.ThanhVien>
+@{
+    // 1. Cập nhật Title và thiết lập WebGrid
+    ViewBag.Title = "TÌM KIẾM THÀNH VIÊN";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    // Sắp xếp mặc định theo MaTV
+    var grid = new WebGrid(Model, canPage: true, defaultSort: "MaTV", rowsPerPage: 2);
+
+    // Đảm bảo Controller Thành viên được gọi là ThanhViens_64130660
+    var controllerName = "ThanhViens_64130660";
+}
+
+<style>
+    /* Bắt đầu khối CSS từ Index.cshtml */
+    h2 {
+        text-align: center;
+        color: #000;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .grid-footer {
+        color: #000;
+        font: 17px Calibri;
+        text-align: center;
+        font-weight: bold;
+    }
+
+        .grid-footer a {
+            background-color: #ffffff;
+            color: blue;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            padding: 1px 10px 2px 10px;
+        }
+
+            .grid-footer a:hover {
+                color: #FFAD33;
+            }
+
+    .alternatingRowStyle {
+        background-color: aliceblue;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+        .table th {
+            background-color: #f2f2f2;
+            color: #000;
+            text-align: center;
+            padding: 8px;
+            border-bottom: 1px solid #ccc;
+            font-weight: bold;
+        }
+
+        .table thead a {
+            color: #000 !important;
+            font-weight: bold !important;
+            text-decoration: none !important;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .table td {
+            text-align: center;
+            padding: 6px;
+            border-bottom: 1px solid #ccc;
+        }
+
+    .btn-detail {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .btn-detail:hover {
+            text-decoration: underline;
+            color: #0056b3;
+        }
+    /* Kết thúc khối CSS từ Index.cshtml */
+
+    /* CSS cho Form tìm kiếm */
+    .search-panel {
+        width: 720px;
+        margin: 12px auto;
+        padding: 6px 10px;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 6px;
+    }
+
+        .row label {
+            width: 110px;
+            font-weight: bold;
+        }
+
+        .row .field {
+            flex: 1;
+        }
+
+    .buttons {
+        display: flex;
+        gap: 8px;
+        margin-left: 110px;
+        margin-top: 6px;
+    }
+
+    .btn {
+        display: inline-block;
+        width: 120px;
+        background: blue;
+        color: #fff;
+        border: 0;
+        padding: 8px 10px;
+        cursor: pointer;
+        text-decoration: none; /* đảm bảo các nút không bị gạch chân */
+    }
+
+    .input-text {
+        width: 100%;
+        padding: 6px;
+        box-sizing: border-box;
+    }
+</style>
+
+<div class="search-panel">
+    @* SỬ DỤNG ACTION VÀ CONTROLLER TÌM KIẾM ĐÃ ĐỊNH NGHĨA *@
+    @using (Html.BeginForm("TimKiemTV_64130660", controllerName, FormMethod.Get))
+    {
+        <div class="row">
+            <label for="tenTV">Họ Tên</label>
+            <div class="field">
+                @* Dùng ViewBag.TenTV để giữ lại giá trị đã tìm kiếm *@
+                @Html.TextBox("tenTV", ViewBag.TenTV as string ?? "", new { @class = "input-text", })
+            </div>
+        </div>
+
+        <div class="row">
+            <label for="maTinh">Tỉnh</label>
+            <div class="field">
+                @{
+                    var maTinhItems = ViewBag.MaTinh as IEnumerable<SelectListItem> ?? new List<SelectListItem>();
+                }
+                @* ViewBag.MaTinh được tạo trong Controller TimKiemTV_64130660 *@
+                @Html.DropDownList("maTinh", maTinhItems, "Tất cả", new { @class = "input-text" })
+            </div>
+        </div>
+
+        <div class="buttons">
+            <input type="submit" value="Tìm kiếm" class="btn" />
+            @* Nút Nhập mới gọi lại Action TimKiemTV_64130660 không kèm tham số *@
+            <a href="@Url.Action("TimKiemTV_64130660", controllerName)" class="btn" style="text-align:center;">Nhập mới</a>
+        </div>
+    }
+</div>
+
+<div id="gridContent" style="width:95%;margin:12px auto;">
+    <h2 style="text-align:center;">KẾT QUẢ TÌM KIẾM THÀNH VIÊN</h2>
+
+    @* Hiển thị thông báo nếu không có kết quả *@
+    @if (ViewBag.ThongBao != null)
+    {
+        <div style="text-align:center; color:darkred; margin-top:15px;">
+            **@ViewBag.ThongBao**
+        </div>
+    }
+    else
+    {
+        @grid.GetHtml(
+            tableStyle: "table table-bordered table-hover",
+            footerStyle: "grid-footer",
+            fillEmptyRows: true,
+            mode: WebGridPagerModes.Numeric,
+            alternatingRowStyle: "alternatingRowStyle",
+            columns: new[]
+            {
+                // 1. Cột STT
+                grid.Column("STT", format: item => item.WebGrid.Rows.IndexOf(item) + 1 + (grid.PageIndex * grid.RowsPerPage)),
+
+                // 2. Mã TV
+                grid.Column("MaTV", "Mã TV"),
+
+                // 3. Họ TV
+                grid.Column("HoTV", "Họ thành viên"),
+
+                // 4. Tên TV
+                grid.Column("TenTV", "Tên thành viên"),
+
+                // 5. Ảnh đại diện (Sử dụng logic hiển thị ảnh từ View Index trước)
+                grid.Column(
+                    "AnhDaiDien",
+                    "Ảnh đại diện",
+                    format: @<text>
+    @{
+                            var imgSrc = string.IsNullOrEmpty(item.AnhDaiDien)
+                                ? Url.Content("~/Content/Images/no-avatar.png")
+                                : (item.AnhDaiDien.StartsWith("~") || item.AnhDaiDien.StartsWith("/")
+                                    ? Url.Content(item.AnhDaiDien)
+                                    : Url.Content("~/Content/Images/" + item.AnhDaiDien));
+    }
+    <div style="display:flex;justify-content:center;">
+        <img src="@imgSrc"
+             alt="Ảnh đại diện"
+             style="width:70px;height:70px;border-radius:50%;object-fit:cover;
+                                         border:2px solid #ccc;box-shadow:0 2px 4px rgba(0,0,0,0.2);" />
+    </div>
+                    </text>
+),
+
+// 6. Ngày sinh (Định dạng ngày)
+grid.Column("NgaySinh", "Ngày sinh", format: @<text>
+                        @string.Format("{0:dd/MM/yyyy}", item.NgaySinh)
+</text>),
+
+// 7. Giới tính (Nam/Nữ)
+grid.Column("GioiTinh", "Giới tính", format: @<text>
+    @* Giả sử True là Nam, False là Nữ *@
+    @(item.GioiTinh == true ? "Nam" : "Nữ")
+</text>),
+
+// 8. Email
+grid.Column("Email", "Email"),
+
+// 9. Địa chỉ
+grid.Column("DiaChi", "Địa chỉ"),
+
+// 10. Tỉnh (Dùng thuộc tính điều hướng Tinh.TenTinh)
+grid.Column("Tinh.TenTinh", "Tỉnh/Thành phố"),
+
+// 11. Cột chức năng
+grid.Column("", format: @<text>
+    <a href="@Url.Action("Details", controllerName, new { id = item.MaTV })" class="btn-detail">Xem chi tiết</a>
+</text>)
+}
+)
+    }
+</div>

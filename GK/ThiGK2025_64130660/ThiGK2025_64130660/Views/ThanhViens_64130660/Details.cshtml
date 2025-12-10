@@ -1,0 +1,82 @@
+﻿@model ThiGK2025_64130660.Models.ThanhVien
+
+@{
+    // Thiết lập tiêu đề và Layout
+    ViewBag.Title = "CHI TIẾT THÀNH VIÊN";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+    // 1. Logic chuyển đổi Giới tính
+    string gtinh = "";
+    if (Model != null)
+    {
+        // GIẢ ĐỊNH: True là Nam, False là Nữ. (Bạn có thể đảo ngược nếu cần)
+        gtinh = (Model.GioiTinh == true) ? "Nam" : "Nữ";
+    }
+
+    // 2. Logic xử lý đường dẫn ảnh
+    var img = Model?.AnhDaiDien as string;
+    var imgSrc = string.IsNullOrEmpty(img)
+        ? Url.Content("~/Content/Images/no-avatar.png") // Ảnh mặc định
+        : (img.StartsWith("~") || img.StartsWith("/") ? Url.Content(img) : Url.Content("~/Content/Images/" + img));
+}
+
+<table border="1" cellpadding="0" cellspacing="0" style="font-size:14px; margin:20px auto; width:800px;">
+    <tr>
+        <td>
+            <table cellpadding="3" cellspacing="10" style="width:100%;">
+                <caption style="caption-side:top; text-align:center; font-size:18px; font-weight:bold; padding:10px;">
+                    THÔNG TIN CHI TIẾT THÀNH VIÊN
+                </caption>
+                <tr>
+                    @* Cột chứa Ảnh đại diện *@
+                    <td rowspan="9" style="width:140px; text-align:center;">
+                        <img src="@imgSrc" width="120" height="120" style="border-radius:50%; object-fit:cover; border:2px solid #ccc;" />
+                    </td>
+
+                    @* Hiển thị các trường thông tin *@
+                    <td style="width:150px; font-weight:bold;">Mã thành viên:</td>
+                    <td>@Html.DisplayFor(model => model.MaTV)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Họ thành viên:</td>
+                    <td>@Html.DisplayFor(model => model.HoTV)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Tên thành viên:</td>
+                    <td>@Html.DisplayFor(model => model.TenTV)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Giới tính:</td>
+                    <td>@gtinh</td> @* Dùng biến đã xử lý Nam/Nữ *@
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Ngày sinh:</td>
+                    @* Định dạng Ngày sinh thành dd/MM/yyyy *@
+                    <td>@(Model?.NgaySinh != null ? Model.NgaySinh.Value.ToString("dd/MM/yyyy") : "")</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Email:</td>
+                    <td>@Html.DisplayFor(model => model.Email)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Địa chỉ:</td>
+                    <td>@Html.DisplayFor(model => model.DiaChi)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Tỉnh/Thành phố:</td>
+                    <td>@Html.DisplayFor(model => model.Tinh.TenTinh)</td>
+                </tr>
+
+                @* Thêm một hàng trống để giữ bố cục nếu cần, hoặc xóa nếu không cần đủ 9 hàng như mẫu *@
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<p style="text-align:center;">
+    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-default", style = "padding:6px 12px; text-decoration:none;" })
+</p>

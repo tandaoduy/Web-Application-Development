@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="ThiGK65CNTT2_65133141ModelStoreContainer" CdmEntityContainer="ThiGK65CNTT2_65133141Entities">
+    <EntitySetMapping Name="CongNhans">
+      <EntityTypeMapping TypeName="ThiGK65CNTT2_65133141Model.CongNhan">
+        <MappingFragment StoreEntitySet="CongNhan">
+          <ScalarProperty Name="MaCN" ColumnName="MaCN" />
+          <ScalarProperty Name="HoCN" ColumnName="HoCN" />
+          <ScalarProperty Name="TenCN" ColumnName="TenCN" />
+          <ScalarProperty Name="AnhDaiDien" ColumnName="AnhDaiDien" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+          <ScalarProperty Name="SoDT" ColumnName="SoDT" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="MaTo" ColumnName="MaTo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ToQuanLies">
+      <EntityTypeMapping TypeName="ThiGK65CNTT2_65133141Model.ToQuanLy">
+        <MappingFragment StoreEntitySet="ToQuanLy">
+          <ScalarProperty Name="MaTo" ColumnName="MaTo" />
+          <ScalarProperty Name="TenTo" ColumnName="TenTo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="CongNhan_TimKiem" FunctionName="ThiGK65CNTT2_65133141Model.Store.CongNhan_TimKiem">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ThiGK65CNTT2_65133141Model.CongNhan_TimKiem_Result">
+          <ScalarProperty Name="MaCN" ColumnName="MaCN" />
+          <ScalarProperty Name="HoCN" ColumnName="HoCN" />
+          <ScalarProperty Name="TenCN" ColumnName="TenCN" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+          <ScalarProperty Name="SoDT" ColumnName="SoDT" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="AnhDaiDien" ColumnName="AnhDaiDien" />
+          <ScalarProperty Name="MaTo" ColumnName="MaTo" />
+          <ScalarProperty Name="TenTo" ColumnName="TenTo" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+  </EntityContainerMapping>
+</Mapping>

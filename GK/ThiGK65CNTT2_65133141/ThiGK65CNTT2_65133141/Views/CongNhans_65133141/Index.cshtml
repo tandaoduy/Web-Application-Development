@@ -1,0 +1,123 @@
+﻿@model IEnumerable<ThiGK65CNTT2_65133141.Models.CongNhan>
+
+@{
+    ViewBag.Title = "DANH SÁCH CÔNG NHÂN";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var grid = new WebGrid(Model, canPage: true, defaultSort: "TenCN", rowsPerPage: 2);
+}
+
+<style type="text/css">
+    h2 {
+        text-align: center;
+        color: #000;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .grid-footer {
+        color: #000;
+        font: 17px Calibri;
+        text-align: center;
+        font-weight: bold;
+    }
+
+        .grid-footer a {
+            background-color: #ffffff;
+            color: blue;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            padding: 1px 10px 2px 10px;
+        }
+
+            .grid-footer a:hover {
+                color: #FFAD33;
+            }
+
+    .alternatingRowStyle {
+        background-color: aliceblue;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+        .table th {
+            background-color: #f2f2f2; /* bỏ màu xanh, đổi thành xám nhạt */
+            color: #000;
+            text-align: center;
+            padding: 8px;
+            border-bottom: 1px solid #ccc;
+            font-weight: bold;
+        }
+
+        /* Bắt link trong thead (WebGrid mặc định tạo <a> để sort) — biến chúng thành chữ đen, in đậm và không click được */
+        .table thead a {
+            color: #000 !important;
+            font-weight: bold !important;
+            text-decoration: none !important;
+            pointer-events: none; /* vô hiệu hoá click */
+            cursor: default;
+        }
+
+        .table td {
+            text-align: center;
+            padding: 6px;
+            border-bottom: 1px solid #ccc;
+        }
+
+    .btn-detail {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .btn-detail:hover {
+            text-decoration: underline;
+            color: #0056b3;
+        }
+</style>
+
+<h2>DANH SÁCH CÔNG NHÂN</h2>
+
+@grid.GetHtml(
+    tableStyle: "table table-bordered table-hover",
+    footerStyle: "grid-footer",
+    fillEmptyRows: true,
+    mode: WebGridPagerModes.Numeric,
+    alternatingRowStyle: "alternatingRowStyle",
+    columns: new[]
+    {
+        grid.Column("STT", format: item => item.WebGrid.Rows.IndexOf(item) + 1 + (grid.PageIndex * grid.RowsPerPage)),
+        grid.Column("MaCN", "Mã CN"),
+        grid.Column("HoCN", "Họ công nhân"),
+        grid.Column("TenCN", "Tên công nhân"),
+
+           grid.Column("AnhDaiDien", "Ảnh đại diện", format: @<text>
+    @{
+        // Hỗ trợ 2 dạng: item.AnhDaiDien là đường dẫn ("/Content/Images/abc.jpg") hoặc chỉ tên file ("abc.jpg")
+        var imgSrc = string.IsNullOrEmpty(item.AnhDaiDien)
+            ? Url.Content("~/Content/Images/no-avatar.png")
+            : (item.AnhDaiDien.StartsWith("~") || item.AnhDaiDien.StartsWith("/")
+                ? Url.Content(item.AnhDaiDien)
+                : Url.Content("~/Content/Images/" + item.AnhDaiDien));
+    }
+    <div style="display:flex;justify-content:center;">
+        <img src="@imgSrc"
+             alt="Ảnh đại diện"
+             style="width:70px;height:70px;border-radius:50%;object-fit:cover;
+                    border:2px solid #ccc;box-shadow:0 2px 4px rgba(0,0,0,0.2);" />
+    </div>
+        </text>),
+
+ grid.Column("NgaySinh", "Ngày sinh", format: @<text>@string.Format("{0:dd/MM/yyyy}", item.NgaySinh)</text>),
+grid.Column("SoDT", "Số điện thoại"),
+grid.Column("DiaChi", "Địa chỉ"),
+grid.Column("ToQuanLy.TenTo", "Tổ quản lý"),
+
+// Bỏ tiêu đề "Chức năng", chỉ hiển thị link
+grid.Column("", format: @<text>
+    <a href="@Url.Action("Details", "CongNhans_65133141", new { id = item.MaCN })" class="btn-detail">Xem chi tiết</a>
+</text>)
+}
+)

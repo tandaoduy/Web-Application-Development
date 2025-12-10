@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="ThiGK2025_65133141ModelStoreContainer" CdmEntityContainer="ThiGK2025_65133141Entities">
+    <EntitySetMapping Name="BoMons">
+      <EntityTypeMapping TypeName="ThiGK2025_65133141Model.BoMon">
+        <MappingFragment StoreEntitySet="BoMon">
+          <ScalarProperty Name="MaBM" ColumnName="MaBM" />
+          <ScalarProperty Name="TenBM" ColumnName="TenBM" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GiangViens">
+      <EntityTypeMapping TypeName="ThiGK2025_65133141Model.GiangVien">
+        <MappingFragment StoreEntitySet="GiangVien">
+          <ScalarProperty Name="MaGV" ColumnName="MaGV" />
+          <ScalarProperty Name="HoGV" ColumnName="HoGV" />
+          <ScalarProperty Name="TenGV" ColumnName="TenGV" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="AnhGV" ColumnName="AnhGV" />
+          <ScalarProperty Name="MaBM" ColumnName="MaBM" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="GiangVien_TimKiem" FunctionName="ThiGK2025_65133141Model.Store.GiangVien_TimKiem">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ThiGK2025_65133141Model.GiangVien_TimKiem_Result">
+          <ScalarProperty Name="MaGV" ColumnName="MaGV" />
+          <ScalarProperty Name="HoGV" ColumnName="HoGV" />
+          <ScalarProperty Name="TenGV" ColumnName="TenGV" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="AnhGV" ColumnName="AnhGV" />
+          <ScalarProperty Name="MaBM" ColumnName="MaBM" />
+          <ScalarProperty Name="TenBM" ColumnName="TenBM" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+  </EntityContainerMapping>
+</Mapping>

@@ -1,0 +1,207 @@
+﻿@model IEnumerable<ThiGK2025_64130660.Models.ThanhVien>
+
+@{
+    // Thiết lập tiêu đề và Layout
+    ViewBag.Title = "DANH SÁCH THÀNH VIÊN";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+    // Khởi tạo WebGrid
+    var grid = new WebGrid(
+        Model,
+        canPage: true,             // Cho phép phân trang
+        defaultSort: "MaTV",      // Mặc định sắp xếp theo Tên TV
+        rowsPerPage: 2);           // Hiển thị 5 dòng mỗi trang (có thể thay đổi)
+}
+
+<style type="text/css">
+    /* --- Styles từ code mẫu của bạn --- */
+    h2 {
+        text-align: center;
+        color: #000;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .grid-footer {
+        color: #000;
+        font: 17px Calibri;
+        text-align: center;
+        font-weight: bold;
+    }
+
+        .grid-footer a {
+            background-color: #ffffff;
+            color: blue;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            padding: 1px 10px 2px 10px;
+        }
+
+            .grid-footer a:hover {
+                color: #FFAD33;
+            }
+
+    .alternatingRowStyle {
+        background-color: aliceblue;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+        .table th {
+            background-color: #f2f2f2; /* Xám nhạt */
+            color: #000;
+            text-align: center;
+            padding: 8px;
+            border-bottom: 1px solid #ccc;
+            font-weight: bold;
+        }
+
+        /* Bắt link trong thead (WebGrid mặc định tạo <a> để sort) */
+        .table thead a {
+            color: #000 !important;
+            font-weight: bold !important;
+            text-decoration: none !important;
+            pointer-events: none; /* vô hiệu hoá click */
+            cursor: default;
+        }
+
+        .table td {
+            text-align: center;
+            padding: 6px;
+            border-bottom: 1px solid #ccc;
+        }
+
+    .btn-detail {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .btn-detail:hover {
+            text-decoration: underline;
+            color: #0056b3;
+        }
+
+    .action-links a {
+        margin: 0 5px; /* Thêm khoảng cách giữa các link Chức năng */
+        text-decoration: none;
+    }
+
+        .action-links a:hover {
+            text-decoration: underline;
+        }
+
+    .btn-edit {
+        color: #ffc107;
+    }
+    /* Màu vàng */
+    .btn-delete {
+        color: #dc3545;
+    }
+    /* Màu đỏ */
+    /* --- Hết Styles từ code mẫu của bạn --- */
+</style>
+
+<h2>@ViewBag.Title</h2>
+
+@* Đã bỏ liên kết "Thêm mới thành viên" tại đây *@
+
+@* Sử dụng WebGrid để hiển thị dữ liệu *@
+@grid.GetHtml(
+    tableStyle: "table table-bordered table-hover",
+    footerStyle: "grid-footer",
+    fillEmptyRows: false,
+    mode: WebGridPagerModes.Numeric,
+    alternatingRowStyle: "alternatingRowStyle",
+    columns: new[]
+    {
+        // 1. Cột STT
+        grid.Column(
+            header: "STT",
+            format: item => item.WebGrid.Rows.IndexOf(item) + 1 + (grid.PageIndex * grid.RowsPerPage),
+            style: "stt-column"
+        ),
+        grid.Column("MaTV", "Mã TV"),
+        // 2. Họ TV
+        grid.Column("HoTV", "Họ thành viên"),
+
+        // 3. Tên TV
+        grid.Column("TenTV", "Tên thành viên"),
+
+        // 4. Ảnh đại diện
+        grid.Column(
+            "AnhDaiDien",
+            "Ảnh đại diện",
+            format: @<text>
+    @{
+    // Hỗ trợ 2 dạng: item.AnhDaiDien là đường dẫn ("/Content/Images/abc.jpg") hoặc chỉ tên file ("abc.jpg")
+    var imgSrc = string.IsNullOrEmpty(item.AnhDaiDien)
+        ? Url.Content("~/Content/Images/no-avatar.png")
+        : (item.AnhDaiDien.StartsWith("~") || item.AnhDaiDien.StartsWith("/")
+            ? Url.Content(item.AnhDaiDien)
+            : Url.Content("~/Content/Images/" + item.AnhDaiDien));
+    }
+    <div style="display:flex;justify-content:center;">
+        <img src="@imgSrc"
+             alt="Ảnh đại diện"
+             style="width:70px;height:70px;border-radius:50%;object-fit:cover;
+                                 border:2px solid #ccc;box-shadow:0 2px 4px rgba(0,0,0,0.2);" />
+    </div>
+            </text>
+),
+
+// 5. Ngày sinh (định dạng dd/MM/yyyy)
+grid.Column(
+"NgaySinh",
+"Ngày sinh",
+format: @<text>@string.Format("{0:dd/MM/yyyy}", item.NgaySinh)</text>
+),
+
+// 6. Giới tính (Đã chuyển thành Nam/Nữ)
+grid.Column(
+"GioiTinh",
+"Giới tính",
+format: @<text>
+    @{
+                    // Giả sử item.GioiTinh là boolean (true/false) hoặc 1/0
+                    // Nếu dữ liệu của bạn là chuỗi "Nam"/"Nữ" thì chỉ cần dùng @item.GioiTinh là đủ.
+                    if (item.GioiTinh is bool?) // Kiểm tra nếu là kiểu boolean?
+                    {
+        @: @(item.GioiTinh == true ? "Nam" : "Nữ")
+                                    }
+                    else if (item.GioiTinh is string && (item.GioiTinh == "Nam" || item.GioiTinh == "Nữ")) // Kiểm tra nếu là chuỗi Nam/Nữ
+                    {
+        @item.GioiTinh
+                    }
+                    else // Xử lý các trường hợp khác, ví dụ 1/0, "M"/"F", ...
+                    {
+        @: @(item.GioiTinh.ToString().ToUpper() == "M" || item.GioiTinh.ToString().Contains("0") ? "Nữ" : (item.GioiTinh.ToString().ToUpper() == "F" || item.GioiTinh.ToString().Contains("1") ? "Nam" : "Không rõ"))
+                                    }
+    }
+</text>
+),
+
+// 7. Email
+grid.Column("Email", "Email"),
+
+// 8. Địa chỉ
+grid.Column("DiaChi", "Địa chỉ"),
+
+// 9. Tỉnh
+grid.Column("Tinh.TenTinh", "Tỉnh/Thành phố"),
+
+// 10. Chức năng (Edit, Details, Delete)
+grid.Column(
+"",
+header: "Chức năng",
+format: @<text>
+    <div class="action-links">
+        @Html.ActionLink("Xem chi tiết", "Details", new { id = item.MaTV }, new { @class = "btn-detail" })
+    </div>
+</text>
+)
+}
+)

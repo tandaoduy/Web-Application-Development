@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ThiGK2025_64130660Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="ThanhVien">
+    <Key>
+      <PropertyRef Name="MaTV" />
+    </Key>
+    <Property Name="MaTV" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="HoTV" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TenTV" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="AnhDaiDien" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+    <Property Name="GioiTinh" Type="Boolean" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="DiaChi" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="MaTinh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Tinh" Relationship="Self.FK__ThanhVien__MaTin__3A81B327" FromRole="ThanhVien" ToRole="Tinh" />
+  </EntityType>
+  <EntityType Name="Tinh">
+    <Key>
+      <PropertyRef Name="MaTinh" />
+    </Key>
+    <Property Name="MaTinh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TenTinh" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="ThanhViens" Relationship="Self.FK__ThanhVien__MaTin__3A81B327" FromRole="Tinh" ToRole="ThanhVien" />
+  </EntityType>
+  <Association Name="FK__ThanhVien__MaTin__3A81B327">
+    <End Role="Tinh" Type="Self.Tinh" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ThanhVien" Type="Self.ThanhVien" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tinh">
+        <PropertyRef Name="MaTinh" />
+      </Principal>
+      <Dependent Role="ThanhVien">
+        <PropertyRef Name="MaTinh" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="ThiGK2025_64130660Entities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="ThanhViens" EntityType="Self.ThanhVien" />
+    <EntitySet Name="Tinhs" EntityType="Self.Tinh" />
+    <AssociationSet Name="FK__ThanhVien__MaTin__3A81B327" Association="Self.FK__ThanhVien__MaTin__3A81B327">
+      <End Role="Tinh" EntitySet="Tinhs" />
+      <End Role="ThanhVien" EntitySet="ThanhViens" />
+    </AssociationSet>
+    <FunctionImport Name="ThanhVien_TimKiem" ReturnType="Collection(ThiGK2025_64130660Model.ThanhVien_TimKiem_Result)">
+      <Parameter Name="MaTV" Mode="In" Type="String" />
+      <Parameter Name="HoTen" Mode="In" Type="String" />
+      <Parameter Name="GioiTinh" Mode="In" Type="Boolean" />
+      <Parameter Name="DiaChi" Mode="In" Type="String" />
+      <Parameter Name="MaTinh" Mode="In" Type="String" />
+    </FunctionImport>
+  </EntityContainer>
+  <ComplexType Name="ThanhVien_TimKiem_Result">
+    <Property Type="String" Name="MaTV" Nullable="false" MaxLength="10" />
+    <Property Type="String" Name="HoTV" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="TenTV" Nullable="false" MaxLength="50" />
+    <Property Type="DateTime" Name="NgaySinh" Nullable="true" />
+    <Property Type="String" Name="GioiTinh" Nullable="false" MaxLength="3" />
+    <Property Type="String" Name="Email" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="DiaChi" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="AnhDaiDien" Nullable="true" MaxLength="255" />
+    <Property Type="String" Name="MaTinh" Nullable="false" MaxLength="10" />
+    <Property Type="String" Name="TenTinh" Nullable="false" MaxLength="100" />
+  </ComplexType>
+</Schema>

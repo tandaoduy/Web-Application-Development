@@ -1,0 +1,131 @@
+﻿@model IEnumerable<ThiGK65CNTT2_65133141_De2.Models.TinTuc>
+
+@{
+    // 1. Cập nhật Title và thiết lập WebGrid
+    ViewBag.Title = "DANH SÁCH TIN TỨC";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var grid = new WebGrid(Model, canPage: true, defaultSort: "MaTT", rowsPerPage: 2);
+}
+
+@* 2. Bắt đầu Khối CSS (Sao chép từ file mẫu) *@
+<style type="text/css">
+    h2 {
+        text-align: center;
+        color: #000;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .grid-footer {
+        color: #000;
+        font: 17px Calibri;
+        text-align: center;
+        font-weight: bold;
+    }
+
+        .grid-footer a {
+            background-color: #ffffff;
+            color: blue;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            padding: 1px 10px 2px 10px;
+        }
+
+            .grid-footer a:hover {
+                color: #FFAD33;
+            }
+
+    .alternatingRowStyle {
+        background-color: aliceblue;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+        .table th {
+            background-color: #f2f2f2; /* đổi thành xám nhạt */
+            color: #000;
+            text-align: center;
+            padding: 8px;
+            border-bottom: 1px solid #ccc;
+            font-weight: bold;
+        }
+
+        .table thead a {
+            color: #000 !important;
+            font-weight: bold !important;
+            text-decoration: none !important;
+            pointer-events: none; /* vô hiệu hoá click */
+            cursor: default;
+        }
+
+        .table td {
+            text-align: center;
+            padding: 6px;
+            border-bottom: 1px solid #ccc;
+        }
+
+    .btn-detail {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .btn-detail:hover {
+            text-decoration: underline;
+            color: #0056b3;
+        }
+</style>
+
+<h2>DANH SÁCH TIN TỨC</h2>
+
+@grid.GetHtml(
+    tableStyle: "table table-bordered table-hover",
+    footerStyle: "grid-footer",
+    fillEmptyRows: true,
+    mode: WebGridPagerModes.Numeric,
+    alternatingRowStyle: "alternatingRowStyle",
+    columns: new[]
+    {
+        // STT
+        grid.Column("STT", format: item => item.WebGrid.Rows.IndexOf(item) + 1 + (grid.PageIndex * grid.RowsPerPage)),
+
+        // Mã TT
+        grid.Column("MaTT", "Mã TT"),
+
+        // Tiêu đề (Cho căn lề trái nếu cần)
+        grid.Column("TieuDe", "Tiêu đề", style: "text-align:left; max-width: 300px;"),
+
+        // Ngôn ngữ (Sử dụng NgonNgu: BIT: 1=Việt, 0=Anh)
+        grid.Column("NgonNgu", "Ngôn ngữ", format: @<text>
+    @(item.NgonNgu ? "Tiếng Việt" : "Tiếng Anh")
+        </text>),
+
+// Người đăng
+grid.Column("NguoiDang", "Người đăng"),
+
+// Ngày đăng (Định dạng ngày)
+grid.Column("NgayDang", "Ngày đăng", format: @<text>
+            @string.Format("{0:dd/MM/yyyy}", item.NgayDang)
+</text>),
+
+// Ảnh đại diện (Hiển thị tên file hoặc ảnh, giữ nguyên tên file như mẫu)
+grid.Column("AnhDaiDien", "Ảnh đại diện", format: @<text>
+    @if(!String.IsNullOrEmpty(item.AnhDaiDien)) {
+    <img src="@Url.Content(item.AnhDaiDien)" style="max-width:120px; max-height:80px;" />
+    }
+</text>),
+
+// Loại TT (Dùng thuộc tính điều hướng LoaiTinTuc.TenLTT)
+grid.Column("LoaiTinTuc.TenLTT", "Loại TT"),
+
+ // Ghi chú (Cho căn lề trái nếu cần)
+grid.Column("GhiChu", "Ghi chú", style: "text-align:left;"),
+
+grid.Column("", format: @<text>
+    <a href="@Url.Action("Details", "TinTucs_65133141", new { id = item.MaTT })"> Xem Chi tiết</a>
+</text>)
+}
+)
